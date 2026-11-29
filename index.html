@@ -74,13 +74,52 @@ h1 span:nth-child(n+5){color:var(--fire)}
 .chips span{font-size:.85rem;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:var(--mute)}
 
 /* SECTIONS */
-section{padding:clamp(70px,12vw,140px) 0}
+section{padding:clamp(64px,10vw,120px) 0}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:18px}
 .sub{color:var(--mute);max-width:620px;font-size:1.05rem}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
 .split.flip .text{order:2}
+
+/* NEWS + ADMIN */
+.news-first{background:var(--bg2);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.news-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip-btn{border:1px solid rgba(255,255,255,.12);background:var(--bg);color:var(--mute);padding:8px 14px;border-radius:999px;
+  cursor:pointer;font-size:.86rem;font-weight:700;transition:.2s}
+.chip-btn:hover,.chip-btn.active{color:#1a0d05;background:var(--amber);border-color:var(--amber)}
+.search-box{background:var(--bg);border:1px solid rgba(255,255,255,.12);color:var(--ink);padding:9px 14px;border-radius:999px;font-size:.88rem;min-width:210px}
+
+.admin-panel{margin-top:28px;background:var(--bg);border:1px solid rgba(255,182,39,.35);border-radius:22px;padding:24px;display:none}
+.admin-panel.open{display:block}
+.admin-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.admin-head h3{font-family:var(--display);font-size:1.05rem;color:var(--amber)}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.admin-form .full{grid-column:1 / -1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.82rem;color:var(--mute);font-weight:700}
+.field input,.field select,.field textarea{background:var(--bg2);border:1px solid rgba(255,255,255,.12);color:var(--ink);
+  border-radius:12px;padding:11px 14px;font-size:.92rem}
+.field textarea{min-height:92px;resize:vertical}
+.admin-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.admin-msg{font-size:.86rem;color:var(--ok);font-weight:700}
+
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.news-card{background:var(--bg);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;
+  transition:transform .3s,border-color .3s}
+.news-card:hover{transform:translateY(-6px);border-color:rgba(255,182,39,.45)}
+.news-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8rem;color:var(--mute)}
+.tag{font-weight:700;padding:4px 10px;border-radius:999px;font-size:.74rem;letter-spacing:.03em;text-transform:uppercase;
+  background:rgba(255,90,31,.16);color:var(--amber);border:1px solid rgba(255,90,31,.35)}
+.tag.info{background:rgba(111,168,199,.15);color:var(--steel);border-color:rgba(111,168,199,.35)}
+.news-card h3{font-family:var(--display);font-size:1.02rem;line-height:1.3}
+.news-card p{color:var(--mute);font-size:.92rem;flex:1}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px}
+.del-btn{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.3);border-radius:999px;
+  padding:4px 11px;font-size:.76rem;font-weight:700;cursor:pointer;display:none}
+body.is-admin .del-btn{display:inline-flex}
+.empty-news{grid-column:1 / -1;text-align:center;padding:36px;color:var(--mute);background:var(--bg);border-radius:20px;border:1px dashed rgba(255,255,255,.12)}
 
 /* VEHICLES */
 .garage{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
@@ -120,44 +159,6 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,3.2rem)
 .feat li{padding-left:34px;position:relative;color:var(--mute)}
 .feat li strong{color:var(--ink)}
 .feat li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:4px;background:var(--fire);transform:rotate(45deg)}
-
-/* NEWS + ADMIN */
-.news-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:28px}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.chip-btn{border:1px solid rgba(255,255,255,.12);background:var(--bg);color:var(--mute);padding:8px 14px;border-radius:999px;
-  cursor:pointer;font-size:.86rem;font-weight:700;transition:.2s}
-.chip-btn:hover,.chip-btn.active{color:#1a0d05;background:var(--amber);border-color:var(--amber)}
-.search-box{background:var(--bg);border:1px solid rgba(255,255,255,.12);color:var(--ink);padding:9px 14px;border-radius:999px;font-size:.88rem;min-width:210px}
-
-.admin-panel{margin-top:28px;background:var(--bg);border:1px solid rgba(255,182,39,.35);border-radius:22px;padding:24px;display:none}
-.admin-panel.open{display:block}
-.admin-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.admin-head h3{font-family:var(--display);font-size:1.05rem;color:var(--amber)}
-.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.admin-form .full{grid-column:1 / -1}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:.82rem;color:var(--mute);font-weight:700}
-.field input,.field select,.field textarea{background:var(--bg2);border:1px solid rgba(255,255,255,.12);color:var(--ink);
-  border-radius:12px;padding:11px 14px;font-size:.92rem}
-.field textarea{min-height:92px;resize:vertical}
-.admin-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.admin-msg{font-size:.86rem;color:var(--ok);font-weight:700}
-
-.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
-.news-card{background:var(--bg);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;
-  transition:transform .3s,border-color .3s}
-.news-card:hover{transform:translateY(-6px);border-color:rgba(255,182,39,.45)}
-.news-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8rem;color:var(--mute)}
-.tag{font-weight:700;padding:4px 10px;border-radius:999px;font-size:.74rem;letter-spacing:.03em;text-transform:uppercase;
-  background:rgba(255,90,31,.16);color:var(--amber);border:1px solid rgba(255,90,31,.35)}
-.tag.info{background:rgba(111,168,199,.15);color:var(--steel);border-color:rgba(111,168,199,.35)}
-.news-card h3{font-family:var(--display);font-size:1.02rem;line-height:1.3}
-.news-card p{color:var(--mute);font-size:.92rem;flex:1}
-.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px}
-.del-btn{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.3);border-radius:999px;
-  padding:4px 11px;font-size:.76rem;font-weight:700;cursor:pointer;display:none}
-body.is-admin .del-btn{display:inline-flex}
-.empty-news{grid-column:1 / -1;text-align:center;padding:36px;color:var(--mute);background:var(--bg);border-radius:20px;border:1px dashed rgba(255,255,255,.12)}
 
 /* STATS */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
@@ -217,10 +218,10 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
 <nav>
   <a href="#top" class="logo">CITY<b>BREAK</b></a>
   <div class="links">
+    <a href="#news">Новини</a>
     <a href="#tech">Техніка</a>
     <a href="#city">Місто</a>
     <a href="#physics">Руйнування</a>
-    <a href="#news">Новини</a>
   </div>
   <div class="nav-actions">
     <span class="auth-pill" id="admin-badge" style="display:none">ADMIN</span>
@@ -241,60 +242,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   </div>
 </header>
 
-<section id="tech">
-  <div class="wrap">
-    <h2 class="reveal">Гараж, у якому є все</h2>
-    <p class="sub reveal">Від легкових авто до важкої військової та будівельної техніки. Кожна машина має власну вагу, керування та поведінку при ударах.</p>
-    <div class="garage">
-      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M8 34h104v-8l-16-4-10-10H48L34 22l-26 4z"/><circle class="wh" cx="34" cy="36" r="7"/><circle class="wh" cx="88" cy="36" r="7"/></svg><h3>Автомобілі</h3><p>Седани, позашляховики, спорткари</p></div>
-      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M10 34V16h40v18m0-12h36l14 8v4H50"/><circle class="wh" cx="26" cy="38" r="6"/><circle class="wh" cx="68" cy="38" r="6"/><circle class="wh" cx="94" cy="38" r="6"/></svg><h3>Вантажівки</h3><p>Фури, самоскиди, автобуси</p></div>
-      <div class="veh reveal"><svg viewBox="0 0 120 50"><rect x="14" y="30" width="92" height="12" rx="6"/><path d="M34 30v-10h32l8 10M66 20l30-10"/><circle class="wh" cx="26" cy="36" r="3"/><circle class="wh" cx="94" cy="36" r="3"/></svg><h3>Танки й броня</h3><p>Гусениці, башта, потужні гармати</p></div>
-      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M12 28h60l14-8h22M72 28l-10 14M40 14h50M65 14v14"/><circle class="wh" cx="22" cy="36" r="6"/></svg><h3>Дрони й авіація</h3><p>Дрони, бойові літаки та бомбардувальники</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="city" style="background:var(--bg2)">
-  <div class="wrap split">
-    <div class="text">
-      <h2 class="reveal">Місто, яке живе без тебе</h2>
-      <p class="sub reveal">Поки ти обираєш, що робити далі, на вулицях триває звичайний день.</p>
-      <ul class="feat reveal">
-        <li><strong>Рух на дорогах.</strong> Автомобілі їдуть за правилами, зупиняються й об'їжджають перешкоди.</li>
-        <li><strong>Люди на вулицях.</strong> Перехожі ходять, тікають від небезпеки й реагують на вибухи.</li>
-        <li><strong>День і ніч.</strong> У вікнах засвічується світло, а місто змінює настрій разом із небом.</li>
-      </ul>
-    </div>
-    <div class="city reveal" aria-hidden="true">
-      <div class="bld" style="left:6%;height:38%"></div><div class="bld" style="left:22%;height:52%"></div>
-      <div class="bld" style="left:40%;height:30%"></div><div class="bld" style="left:58%;height:58%"></div><div class="bld" style="left:76%;height:42%"></div>
-      <div class="road"></div>
-      <div class="car"></div><div class="car"></div><div class="car" style="animation-delay:-4s"></div>
-      <div class="person"></div><div class="person" style="animation-delay:-5s;animation-duration:19s"></div>
-    </div>
-  </div>
-</section>
-
-<section id="physics" class="destroy">
-  <div class="wrap split flip">
-    <div class="text">
-      <h2 class="reveal">Руйнування, яке видно й відчуто</h2>
-      <p class="sub reveal">Кожна будівля складається з окремих елементів, які мають масу, міцність і реагують на силу удару.</p>
-      <ul class="feat reveal">
-        <li><strong>Реальна фізика.</strong> Стіни тріскаються, плити падають, а уламки відскакують і котяться.</li>
-        <li><strong>Залежить від удару.</strong> Швидкість і вага техніки визначають, що розвалиться: лише стіна чи весь поверх.</li>
-        <li><strong>Каскадні обвали.</strong> Заберіть опору, і конструкція над нею впаде.</li>
-        <li><strong>Дим, пил та вогонь.</strong> Кожен вибух залишає слід у місті.</li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <div class="wall" id="wall" role="button" tabindex="0" aria-label="Натисни, щоб зруйнувати стіну"></div>
-      <p class="hint">Натисни на стіну, щоб зруйнувати її • Зруйновано разів: <b id="boom-count">0</b></p>
-    </div>
-  </div>
-</section>
-
-<section id="news" style="background:var(--bg2)">
+<section id="news" class="news-first">
   <div class="wrap">
     <h2 class="reveal">Новини та оновлення</h2>
     <p class="sub reveal">Останні зміни в грі, релізи для ПК та Android і плани на наступні патчі.</p>
@@ -349,6 +297,59 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
     </div>
 
     <div class="news-grid" id="news-grid"></div>
+  </div>
+</section>
+
+<section id="tech">
+  <div class="wrap">
+    <h2 class="reveal">Гараж, у якому є все</h2>
+    <p class="sub reveal">Від легкових авто до важкої військової та будівельної техніки. Кожна машина має власну вагу, керування та поведінку при ударах.</p>
+    <div class="garage">
+      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M8 34h104v-8l-16-4-10-10H48L34 22l-26 4z"/><circle class="wh" cx="34" cy="36" r="7"/><circle class="wh" cx="88" cy="36" r="7"/></svg><h3>Автомобілі</h3><p>Седани, позашляховики, спорткари</p></div>
+      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M10 34V16h40v18m0-12h36l14 8v4H50"/><circle class="wh" cx="26" cy="38" r="6"/><circle class="wh" cx="68" cy="38" r="6"/><circle class="wh" cx="94" cy="38" r="6"/></svg><h3>Вантажівки</h3><p>Фури, самоскиди, автобуси</p></div>
+      <div class="veh reveal"><svg viewBox="0 0 120 50"><rect x="14" y="30" width="92" height="12" rx="6"/><path d="M34 30v-10h32l8 10M66 20l30-10"/><circle class="wh" cx="26" cy="36" r="3"/><circle class="wh" cx="94" cy="36" r="3"/></svg><h3>Танки й броня</h3><p>Гусениці, башта, потужні гармати</p></div>
+      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M12 28h60l14-8h22M72 28l-10 14M40 14h50M65 14v14"/><circle class="wh" cx="22" cy="36" r="6"/></svg><h3>Дрони й авіація</h3><p>Дрони, бойові літаки та бомбардувальники</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="city" style="background:var(--bg2)">
+  <div class="wrap split">
+    <div class="text">
+      <h2 class="reveal">Місто, яке живе без тебе</h2>
+      <p class="sub reveal">Поки ти обираєш, що робити далі, на вулицях триває звичайний день.</p>
+      <ul class="feat reveal">
+        <li><strong>Рух на дорогах.</strong> Автомобілі їдуть за правилами, зупиняються й об'їжджають перешкоди.</li>
+        <li><strong>Люди на вулицях.</strong> Перехожі ходять, тікають від небезпеки й реагують на вибухи.</li>
+        <li><strong>День і ніч.</strong> У вікнах засвічується світло, а місто змінює настрій разом із небом.</li>
+      </ul>
+    </div>
+    <div class="city reveal" aria-hidden="true">
+      <div class="bld" style="left:6%;height:38%"></div><div class="bld" style="left:22%;height:52%"></div>
+      <div class="bld" style="left:40%;height:30%"></div><div class="bld" style="left:58%;height:58%"></div><div class="bld" style="left:76%;height:42%"></div>
+      <div class="road"></div>
+      <div class="car"></div><div class="car"></div><div class="car" style="animation-delay:-4s"></div>
+      <div class="person"></div><div class="person" style="animation-delay:-5s;animation-duration:19s"></div>
+    </div>
+  </div>
+</section>
+
+<section id="physics" class="destroy">
+  <div class="wrap split flip">
+    <div class="text">
+      <h2 class="reveal">Руйнування, яке видно й відчуто</h2>
+      <p class="sub reveal">Кожна будівля складається з окремих елементів, які мають масу, міцність і реагують на силу удару.</p>
+      <ul class="feat reveal">
+        <li><strong>Реальна фізика.</strong> Стіни тріскаються, плити падають, а уламки відскакують і котяться.</li>
+        <li><strong>Залежить від удару.</strong> Швидкість і вага техніки визначають, що розвалиться: лише стіна чи весь поверх.</li>
+        <li><strong>Каскадні обвали.</strong> Заберіть опору, і конструкція над нею впаде.</li>
+        <li><strong>Дим, пил та вогонь.</strong> Кожен вибух залишає слід у місті.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="wall" id="wall" role="button" tabindex="0" aria-label="Натисни, щоб зруйнувати стіну"></div>
+      <p class="hint">Натисни на стіну, щоб зруйнувати її • Зруйновано разів: <b id="boom-count">0</b></p>
+    </div>
   </div>
 </section>
 
@@ -754,4 +755,3 @@ function todayStr(){
 </script>
 </body>
 </html>
-```[cite: 20]
