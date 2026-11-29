@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CITYBREAK — пісочниця з живим містом і руйнуванням</title>
+<meta name="description" content="CITYBREAK: пісочниця з десятками видів техніки, живим містом та реалістичною фізикою руйнувань. Завантаж на ПК або телефон.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12100e; --bg2:#1b1815; --ink:#f3ece2; --mute:#a89f93;
+  --fire:#ff5a1f; --amber:#ffb627; --steel:#6fa8c7;
+  --display:'Unbounded','Arial Black',sans-serif;
+  --body:'Manrope',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:14px max(20px,calc((100% - 1120px)/2));padding-top:calc(14px + env(safe-area-inset-top,0px));
+  background:rgba(18,16,14,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:var(--display);font-weight:800;letter-spacing:.02em;font-size:1.05rem}
+.logo b{color:var(--fire)}
+nav .links{display:flex;gap:26px;font-size:.92rem;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:700 1rem var(--body);color:#1a0d05;
+  background:linear-gradient(135deg,var(--amber),var(--fire));padding:14px 28px;border-radius:999px;
+  transition:transform .25s,box-shadow .25s;box-shadow:0 8px 30px rgba(255,90,31,.35)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 40px rgba(255,90,31,.5)}
+.btn.sm{padding:9px 20px;font-size:.9rem}
+.btn svg{width:20px;height:20px}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:110px 0 70px}
+#sparks{position:absolute;inset:0;width:100%;height:100%}
+.skyline{position:absolute;left:0;right:0;bottom:0;height:34vh;min-height:180px;display:flex;align-items:flex-end;gap:2px;opacity:.9}
+.skyline i{flex:1;background:linear-gradient(#26211c,#171411);transform-origin:bottom;
+  height:var(--h);animation:crumble 7s cubic-bezier(.6,0,.4,1) infinite;animation-delay:var(--d)}
+.skyline i:nth-child(3n){background:linear-gradient(#2d251e,#1a1612)}
+@keyframes crumble{
+  0%,45%{transform:scaleY(1) skewX(0);opacity:1}
+  62%{transform:scaleY(.25) skewX(4deg);opacity:.9}
+  80%,88%{transform:scaleY(.08);opacity:.8}
+  100%{transform:scaleY(1);opacity:1}}
+.glow{position:absolute;width:70vmax;height:70vmax;left:50%;top:60%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,90,31,.28),transparent 60%);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55;transform:translate(-50%,-50%) scale(1.12)}}
+.hero .wrap{position:relative;z-index:2}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,9vw,6.4rem);line-height:1;letter-spacing:-.02em}
+h1 span{display:inline-block;opacity:0;transform:translateY(70px) rotate(8deg);animation:drop .9s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*70ms)}
+h1 span:nth-child(n+5){color:var(--fire)}
+@keyframes drop{to{opacity:1;transform:none}}
+.lead{max-width:600px;margin:26px auto 34px;color:var(--mute);font-size:clamp(1rem,2.6vw,1.2rem);opacity:0;animation:fade 1s .9s forwards}
+.cta{opacity:0;animation:fade 1s 1.2s forwards}
+@keyframes fade{to{opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px;opacity:0;animation:fade 1s 1.5s forwards}
+.chips span{font-size:.85rem;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:var(--mute)}
+
+/* SECTIONS */
+section{padding:clamp(70px,12vw,140px) 0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:18px}
+.sub{color:var(--mute);max-width:620px;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.split.flip .text{order:2}
+
+/* VEHICLES */
+.garage{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.veh{background:var(--bg2);border-radius:18px;padding:26px 20px;text-align:center;border:1px solid rgba(255,255,255,.06);
+  transition:transform .35s,border-color .35s}
+.veh:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--amber)}
+.veh svg{width:100%;height:64px;stroke:var(--amber);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.veh h3{font-family:var(--display);font-size:.95rem;margin-bottom:6px}
+.veh p{font-size:.88rem;color:var(--mute)}
+.veh svg .wh{transform-box:fill-box;transform-origin:center}
+.veh:hover svg .wh{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* CITY */
+.city{background:var(--bg2);border-radius:24px;padding:26px;position:relative;overflow:hidden;aspect-ratio:4/3}
+.road{position:absolute;left:0;right:0;bottom:22%;height:16%;background:#0e0c0a}
+.road:after{content:"";position:absolute;left:0;right:0;top:48%;height:3px;background:repeating-linear-gradient(90deg,var(--amber) 0 24px,transparent 24px 48px);animation:lane 1s linear infinite}
+@keyframes lane{to{background-position:48px 0}}
+.car{position:absolute;bottom:calc(22% + 3.2%);width:46px;height:18px;border-radius:6px 10px 4px 4px;background:var(--steel);animation:drive linear infinite}
+.car:nth-of-type(2){background:var(--fire);animation-duration:7s;bottom:calc(22% + 8%);animation-direction:reverse}
+.car:nth-of-type(3){background:var(--amber);animation-duration:11s}
+@keyframes drive{from{left:-60px}to{left:105%}}
+.bld{position:absolute;bottom:38%;width:12%;background:#2a231d;border-radius:4px 4px 0 0}
+.bld:before{content:"";position:absolute;inset:8px 6px;background:repeating-linear-gradient(0deg,transparent 0 10px,rgba(255,182,39,.65) 10px 14px);animation:lights 3s steps(2) infinite}
+@keyframes lights{50%{opacity:.35}}
+.person{position:absolute;bottom:20%;width:6px;height:6px;border-radius:50%;background:var(--ink);animation:walk 14s linear infinite}
+@keyframes walk{from{left:-2%}to{left:102%}}
+
+/* DESTRUCTION */
+.destroy{background:radial-gradient(ellipse at 50% 100%,#2a1308,var(--bg));}
+.wall{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:440px;margin-inline:auto;padding:20px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.wall b{aspect-ratio:2/1;background:linear-gradient(#8a5a3c,#6b422a);border-radius:3px;transition:transform 1.1s cubic-bezier(.5,0,1,.6),opacity 1.1s;will-change:transform}
+.wall.boom b{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}
+.hint{text-align:center;color:var(--mute);font-size:.85rem;margin-top:10px}
+.feat{list-style:none;margin-top:26px;display:grid;gap:14px}
+.feat li{padding-left:34px;position:relative;color:var(--mute)}
+.feat li strong{color:var(--ink)}
+.feat li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:4px;background:var(--fire);transform:rotate(45deg)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.stats b{display:block;font-family:var(--display);font-size:clamp(2rem,6vw,3.6rem);color:var(--amber)}
+.stats span{color:var(--mute);font-size:.92rem}
+
+/* DOWNLOAD */
+.final{text-align:center;background:linear-gradient(180deg,var(--bg),#241208)}
+.final .btn{margin-top:30px;font-size:1.15rem;padding:18px 38px;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.06)}}
+footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;border-top:1px solid rgba(255,255,255,.06)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(8,6,5,.78);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.open{opacity:1;visibility:visible}
+.box{width:min(520px,100%);background:var(--bg2);border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:34px 26px;text-align:center;position:relative;
+  transform:translateY(40px) scale(.94);transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
+.modal.open .box{transform:none}
+.box h3{font-family:var(--display);font-size:1.4rem;margin-bottom:6px}
+.box p{color:var(--mute);margin-bottom:24px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{background:var(--bg);border:2px solid rgba(255,255,255,.1);border-radius:18px;padding:24px 10px;color:var(--ink);cursor:pointer;font:700 1.05rem var(--body);
+  transition:transform .25s,border-color .25s,background .25s}
+.opt:hover{transform:translateY(-5px);border-color:var(--fire);background:#241208}
+.opt svg{display:block;margin:0 auto 10px;width:44px;height:44px;stroke:var(--amber);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.opt small{display:block;color:var(--mute);font-weight:400;font-size:.8rem;margin-top:4px}
+.x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--mute);font-size:1.8rem;cursor:pointer;line-height:1}
+.thanks{display:none;color:var(--amber);margin-top:18px;font-weight:700}
+.thanks.show{display:block}
+
+@media(max-width:860px){
+  nav .links{display:none}
+  .split{grid-template-columns:1fr}.split.flip .text{order:0}
+  .garage{grid-template-columns:repeat(2,1fr)}
+  .stats{gap:20px 10px}.stats span{font-size:.8rem}
+}
+@media(max-width:420px){.opts{grid-template-columns:1fr}.btn{padding:13px 22px}}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="logo">CITY<b>BREAK</b></a>
+  <div class="links"><a href="#tech">Техніка</a><a href="#city">Місто</a><a href="#physics">Руйнування</a></div>
+  <button class="btn sm" data-dl>Завантажити</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow"></div>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="skyline" id="skyline" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 aria-label="CITYBREAK"><span style="--i:0">C</span><span style="--i:1">I</span><span style="--i:2">T</span><span style="--i:3">Y</span><span style="--i:4">B</span><span style="--i:5">R</span><span style="--i:6">E</span><span style="--i:7">A</span><span style="--i:8">K</span></h1>
+    <p class="lead">Пісочниця, де ти сам вирішуєш, що станеться з містом: сідай за кермо будь-якої техніки та дивись, як усе довкола розсипається по-справжньому.</p>
+    <div class="cta"><button class="btn" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Завантажити гру</button></div>
+    <div class="chips"><span>ПК</span><span>Android</span><span>Безкоштовно</span></div>
+  </div>
+</header>
+
+<section id="tech">
+  <div class="wrap">
+    <h2 class="reveal">Гараж, у якому є все</h2>
+    <p class="sub reveal">Від легкових авто до важкої військової та будівельної техніки. Кожна машина має власну вагу, керування та поведінку при ударах.</p>
+    <div class="garage">
+      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M8 34h104v-8l-16-4-10-10H48L34 22l-26 4z"/><circle class="wh" cx="34" cy="36" r="7"/><circle class="wh" cx="88" cy="36" r="7"/></svg><h3>Автомобілі</h3><p>Седани, позашляховики, спорткари</p></div>
+      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M10 34V16h40v18m0-12h36l14 8v4H50"/><circle class="wh" cx="26" cy="38" r="6"/><circle class="wh" cx="68" cy="38" r="6"/><circle class="wh" cx="94" cy="38" r="6"/></svg><h3>Вантажівки</h3><p>Фури, самоскиди, автобуси</p></div>
+      <div class="veh reveal"><svg viewBox="0 0 120 50"><rect x="14" y="30" width="92" height="12" rx="6"/><path d="M34 30v-10h32l8 10M66 20l30-10"/><circle class="wh" cx="26" cy="36" r="3"/><circle class="wh" cx="94" cy="36" r="3"/></svg><h3>Танки й броня</h3><p>Гусениці, башта, потужні гармати</p></div>
+      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M12 28h60l14-8h22M72 28l-10 14M40 14h50M65 14v14"/><circle class="wh" cx="22" cy="36" r="6"/></svg><h3>Дрони й авіація</h3><p>Дрони, бойові літаки та бомбардувальники</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="city" style="background:var(--bg2)">
+  <div class="wrap split">
+    <div class="text">
+      <h2 class="reveal">Місто, яке живе без тебе</h2>
+      <p class="sub reveal">Поки ти обираєш, що робити далі, на вулицях триває звичайний день.</p>
+      <ul class="feat reveal">
+        <li><strong>Рух на дорогах.</strong> Автомобілі їдуть за правилами, зупиняються й об'їжджають перешкоди.</li>
+        <li><strong>Люди на вулицях.</strong> Перехожі ходять, тікають від небезпеки й реагують на вибухи.</li>
+        <li><strong>День і ніч.</strong> У вікнах засвічується світло, а місто змінює настрій разом із небом.</li>
+      </ul>
+    </div>
+    <div class="city reveal" aria-hidden="true">
+      <div class="bld" style="left:6%;height:38%"></div><div class="bld" style="left:22%;height:52%"></div>
+      <div class="bld" style="left:40%;height:30%"></div><div class="bld" style="left:58%;height:58%"></div><div class="bld" style="left:76%;height:42%"></div>
+      <div class="road"></div>
+      <div class="car"></div><div class="car"></div><div class="car" style="animation-delay:-4s"></div>
+      <div class="person"></div><div class="person" style="animation-delay:-5s;animation-duration:19s"></div>
+    </div>
+  </div>
+</section>
+
+<section id="physics" class="destroy">
+  <div class="wrap split flip">
+    <div class="text">
+      <h2 class="reveal">Руйнування, яке видно й відчуто</h2>
+      <p class="sub reveal">Кожна будівля складається з окремих елементів, які мають масу, міцність і реагують на силу удару.</p>
+      <ul class="feat reveal">
+        <li><strong>Реальна фізика.</strong> Стіни тріскаються, плити падають, а уламки відскакують і котяться.</li>
+        <li><strong>Залежить від удару.</strong> Швидкість і вага техніки визначають, що розвалиться: лише стіна чи весь поверх.</li>
+        <li><strong>Каскадні обвали.</strong> Заберіть опору, і конструкція над нею впаде.</li>
+        <li><strong>Дим, пил та вогонь.</strong> Кожен вибух залишає слід у місті.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="wall" id="wall" role="button" tabindex="0" aria-label="Натисни, щоб зруйнувати стіну"></div>
+      <p class="hint">Натисни на стіну, щоб зруйнувати її</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stats">
+    <div class="reveal"><b data-n="8">0</b><span>видів техніки</span></div>
+    <div class="reveal"><b data-n="1000" data-s="+">0</b><span>об'єктів, що руйнуються</span></div>
+    <div class="reveal"><b data-n="60" data-s=" FPS">0</b><span>плавна фізика</span></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">Місто чекає на тебе</h2>
+    <p class="sub reveal" style="margin-inline:auto">Обери пристрій, завантаж гру та починай руйнувати.</p>
+    <button class="btn reveal" data-dl>Завантажити гру</button>
+  </div>
+</section>
+
+<footer>© 2026 CITYBREAK. Усі права захищені.</footer>
+
+<!-- МОДАЛКА ВИБОРУ ПЛАТФОРМИ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <button class="x" id="close" aria-label="Закрити">&times;</button>
+    <h3 id="mt">Де будеш грати?</h3>
+    <p>Обери свій пристрій, і ми завантажимо потрібну версію.</p>
+    <div class="opts">
+      <button class="opt" data-platform="pc">
+        <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="25" rx="3"/><path d="M17 41h14M24 33v8"/></svg>
+        ПК<small>Windows</small>
+      </button>
+      <button class="opt" data-platform="mobile">
+        <svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 38h6"/></svg>
+        Телефон<small>Android</small>
+      </button>
+    </div>
+    <div class="thanks" id="thanks">Завантаження почалося. Дякуємо!</div>
+  </div>
+</div>
+
+<script>
+/* ====== ПОСИЛАННЯ НА ФАЙЛИ: заміни на свої ======
+   Поклади файли в папку "files" поруч з index.html
+   або встав посилання на GitHub Releases. */
+const FILES = {
+  pc:     "files/CityBreak-PC.zip",
+  mobile: "files/CityBreak-Android.apk"
+};
+
+/* Місто на фоні hero */
+(function(){
+  const s=document.getElementById('skyline');
+  for(let i=0;i<28;i++){
+    const e=document.createElement('i');
+    e.style.setProperty('--h',(30+Math.random()*70)+'%');
+    e.style.setProperty('--d',(-Math.random()*7).toFixed(2)+'s');
+    s.appendChild(e);
+  }
+})();
+
+/* Іскри / попіл */
+(function(){
+  const c=document.getElementById('sparks'),x=c.getContext('2d');
+  let w,h,p=[];
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight}
+  function mk(){return{x:Math.random()*w,y:h+10,r:Math.random()*2.2+.6,v:Math.random()*1.4+.4,d:Math.random()*2-1,a:Math.random()*.7+.3,hot:Math.random()>.35}}
+  size();addEventListener('resize',size);
+  const N=innerWidth<700?35:70;
+  for(let i=0;i<N;i++){const q=mk();q.y=Math.random()*h;p.push(q)}
+  function tick(){
+    x.clearRect(0,0,w,h);
+    for(const q of p){
+      q.y-=q.v;q.x+=q.d*.5+Math.sin(q.y/40)*.3;q.a-=.0016;
+      if(q.y<-10||q.a<=0)Object.assign(q,mk());
+      x.globalAlpha=q.a;x.fillStyle=q.hot?'#ffb627':'#8a8178';
+      x.beginPath();x.arc(q.x,q.y,q.r,0,6.283);x.fill();
+    }
+    if(!reduce)requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* Поява при скролі + лічильники */
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in');io.unobserve(e.target);
+    const n=e.target.querySelector('[data-n]');
+    if(n){
+      const to=+n.dataset.n,sf=n.dataset.s||'',t0=performance.now();
+      (function f(t){const k=Math.min((t-t0)/1600,1),v=Math.round(to*(1-Math.pow(1-k,3)));
+        n.textContent=v+(k===1?sf:'');if(k<1)requestAnimationFrame(f)})(t0);
+    }
+  }),{threshold:.2});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+})();
+
+/* Інтерактивна стіна */
+(function(){
+  const w=document.getElementById('wall');
+  for(let i=0;i<48;i++){
+    const b=document.createElement('b');
+    b.style.setProperty('--x',(Math.random()*160-80)+'px');
+    b.style.setProperty('--y',(160+Math.random()*220)+'px');
+    b.style.setProperty('--r',(Math.random()*160-80)+'deg');
+    b.style.transitionDelay=(Math.floor(i/8)*30+Math.random()*120)+'ms';
+    w.appendChild(b);
+  }
+  let busy=false;
+  function go(){
+    if(busy)return;busy=true;w.classList.add('boom');
+    setTimeout(()=>{w.classList.remove('boom');busy=false},2800);
+  }
+  w.addEventListener('click',go);
+  w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+})();
+
+/* Модалка + завантаження */
+(function(){
+  const m=document.getElementById('modal'),t=document.getElementById('thanks');
+  const open=()=>{t.classList.remove('show');m.classList.add('open');document.body.style.overflow='hidden'};
+  const close=()=>{m.classList.remove('open');document.body.style.overflow=''};
+  document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',open));
+  document.getElementById('close').addEventListener('click',close);
+  m.addEventListener('click',e=>{if(e.target===m)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+    const url=FILES[o.dataset.platform];
+    const a=document.createElement('a');
+    a.href=url;a.download=url.split('/').pop();
+    document.body.appendChild(a);a.click();a.remove();
+    t.classList.add('show');
+    setTimeout(close,2200);
+  }));
+})();
+</script>
+</body>
+</html>
