@@ -11,33 +11,41 @@
 <style>
 :root{
   --bg:#12100e; --bg2:#1b1815; --ink:#f3ece2; --mute:#a89f93;
-  --fire:#ff5a1f; --amber:#ffb627; --steel:#6fa8c7;
+  --fire:#ff5a1f; --amber:#ffb627; --steel:#6fa8c7; --ok:#38d399;
   --display:'Unbounded','Arial Black',sans-serif;
   --body:'Manrope',system-ui,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:var(--body)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;
   padding:14px max(20px,calc((100% - 1120px)/2));padding-top:calc(14px + env(safe-area-inset-top,0px));
-  background:rgba(18,16,14,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
-.logo{font-family:var(--display);font-weight:800;letter-spacing:.02em;font-size:1.05rem}
+  background:rgba(18,16,14,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:var(--display);font-weight:800;letter-spacing:.02em;font-size:1.05rem;white-space:nowrap}
 .logo b{color:var(--fire)}
-nav .links{display:flex;gap:26px;font-size:.92rem;color:var(--mute)}
+nav .links{display:flex;gap:24px;font-size:.92rem;color:var(--mute)}
 nav .links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:700 1rem var(--body);color:#1a0d05;
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:700 1rem var(--body);color:#1a0d05;
   background:linear-gradient(135deg,var(--amber),var(--fire));padding:14px 28px;border-radius:999px;
   transition:transform .25s,box-shadow .25s;box-shadow:0 8px 30px rgba(255,90,31,.35)}
-.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 40px rgba(255,90,31,.5)}
-.btn.sm{padding:9px 20px;font-size:.9rem}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 40px rgba(255,90,31,.5)}
+.btn.sm{padding:9px 18px;font-size:.88rem}
+.btn.ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+.btn.ghost:hover{border-color:var(--amber);background:rgba(255,182,39,.1);box-shadow:none}
+.btn.danger{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.35);box-shadow:none}
+.btn.danger:hover{background:rgba(239,68,68,.28);box-shadow:none}
 .btn svg{width:20px;height:20px}
+.auth-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+  background:rgba(56,211,153,.14);border:1px solid rgba(56,211,153,.35);color:var(--ok);font-size:.82rem;font-weight:700}
 
 /* HERO */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:110px 0 70px}
@@ -107,14 +115,36 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,3.2rem)
 .wall b{aspect-ratio:2/1;background:linear-gradient(#8a5a3c,#6b422a);border-radius:3px;transition:transform 1.1s cubic-bezier(.5,0,1,.6),opacity 1.1s;will-change:transform}
 .wall.boom b{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}
 .hint{text-align:center;color:var(--mute);font-size:.85rem;margin-top:10px}
+.hint b{color:var(--amber)}
 .feat{list-style:none;margin-top:26px;display:grid;gap:14px}
 .feat li{padding-left:34px;position:relative;color:var(--mute)}
 .feat li strong{color:var(--ink)}
 .feat li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:4px;background:var(--fire);transform:rotate(45deg)}
 
-/* NEWS */
-.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
-.news-card{background:var(--bg2);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;
+/* NEWS + ADMIN */
+.news-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip-btn{border:1px solid rgba(255,255,255,.12);background:var(--bg);color:var(--mute);padding:8px 14px;border-radius:999px;
+  cursor:pointer;font-size:.86rem;font-weight:700;transition:.2s}
+.chip-btn:hover,.chip-btn.active{color:#1a0d05;background:var(--amber);border-color:var(--amber)}
+.search-box{background:var(--bg);border:1px solid rgba(255,255,255,.12);color:var(--ink);padding:9px 14px;border-radius:999px;font-size:.88rem;min-width:210px}
+
+.admin-panel{margin-top:28px;background:var(--bg);border:1px solid rgba(255,182,39,.35);border-radius:22px;padding:24px;display:none}
+.admin-panel.open{display:block}
+.admin-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.admin-head h3{font-family:var(--display);font-size:1.05rem;color:var(--amber)}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.admin-form .full{grid-column:1 / -1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.82rem;color:var(--mute);font-weight:700}
+.field input,.field select,.field textarea{background:var(--bg2);border:1px solid rgba(255,255,255,.12);color:var(--ink);
+  border-radius:12px;padding:11px 14px;font-size:.92rem}
+.field textarea{min-height:92px;resize:vertical}
+.admin-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.admin-msg{font-size:.86rem;color:var(--ok);font-weight:700}
+
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.news-card{background:var(--bg);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;
   transition:transform .3s,border-color .3s}
 .news-card:hover{transform:translateY(-6px);border-color:rgba(255,182,39,.45)}
 .news-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8rem;color:var(--mute)}
@@ -122,7 +152,12 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,3.2rem)
   background:rgba(255,90,31,.16);color:var(--amber);border:1px solid rgba(255,90,31,.35)}
 .tag.info{background:rgba(111,168,199,.15);color:var(--steel);border-color:rgba(111,168,199,.35)}
 .news-card h3{font-family:var(--display);font-size:1.02rem;line-height:1.3}
-.news-card p{color:var(--mute);font-size:.92rem}
+.news-card p{color:var(--mute);font-size:.92rem;flex:1}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px}
+.del-btn{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.3);border-radius:999px;
+  padding:4px 11px;font-size:.76rem;font-weight:700;cursor:pointer;display:none}
+body.is-admin .del-btn{display:inline-flex}
+.empty-news{grid-column:1 / -1;text-align:center;padding:36px;color:var(--mute);background:var(--bg);border-radius:20px;border:1px dashed rgba(255,255,255,.12)}
 
 /* STATS */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
@@ -142,20 +177,27 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
 .box{width:min(520px,100%);background:var(--bg2);border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:34px 26px;text-align:center;position:relative;
   transform:translateY(40px) scale(.94);transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
 .modal.open .box{transform:none}
-.box h3{font-family:var(--display);font-size:1.4rem;margin-bottom:6px}
-.box p{color:var(--mute);margin-bottom:24px}
+.box h3{font-family:var(--display);font-size:1.35rem;margin-bottom:6px}
+.box p{color:var(--mute);margin-bottom:20px;font-size:.94rem}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.opt{background:var(--bg);border:2px solid rgba(255,255,255,.1);border-radius:18px;padding:24px 10px;color:var(--ink);cursor:pointer;font:700 1.05rem var(--body);
+.opt{background:var(--bg);border:2px solid rgba(255,255,255,.1);border-radius:18px;padding:22px 10px;color:var(--ink);cursor:pointer;font:700 1.05rem var(--body);
   transition:transform .25s,border-color .25s,background .25s}
 .opt:hover{transform:translateY(-5px);border-color:var(--fire);background:#241208}
 .opt svg{display:block;margin:0 auto 10px;width:44px;height:44px;stroke:var(--amber);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .opt small{display:block;color:var(--mute);font-weight:400;font-size:.8rem;margin-top:4px}
+.copy-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.copy-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--mute);border-radius:999px;
+  padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer}
+.copy-btn:hover{color:var(--ink);border-color:var(--amber)}
+.auth-form{display:flex;flex-direction:column;gap:12px;text-align:left}
+.auth-err{color:#fca5a5;font-size:.85rem;min-height:20px;text-align:center}
 .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--mute);font-size:1.8rem;cursor:pointer;line-height:1}
-.thanks{display:none;color:var(--amber);margin-top:18px;font-weight:700}
+.thanks{display:none;color:var(--amber);margin-top:16px;font-weight:700}
 .thanks.show{display:block}
 
 @media(max-width:920px){
   .news-grid{grid-template-columns:1fr}
+  .admin-form{grid-template-columns:1fr}
 }
 @media(max-width:860px){
   nav .links{display:none}
@@ -163,7 +205,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   .garage{grid-template-columns:repeat(2,1fr)}
   .stats{gap:20px 10px}.stats span{font-size:.8rem}
 }
-@media(max-width:420px){.opts{grid-template-columns:1fr}.btn{padding:13px 22px}}
+@media(max-width:460px){.opts{grid-template-columns:1fr}.btn{padding:12px 18px}.nav-actions .btn.sm{padding:8px 13px;font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
@@ -180,7 +222,11 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
     <a href="#physics">Руйнування</a>
     <a href="#news">Новини</a>
   </div>
-  <button class="btn sm" data-dl>Завантажити</button>
+  <div class="nav-actions">
+    <span class="auth-pill" id="admin-badge" style="display:none">ADMIN</span>
+    <button class="btn sm ghost" id="auth-btn" type="button">Авторизація</button>
+    <button class="btn sm" data-dl type="button">Завантажити</button>
+  </div>
 </nav>
 
 <header class="hero" id="top">
@@ -190,7 +236,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   <div class="wrap">
     <h1 aria-label="CITYBREAK"><span style="--i:0">C</span><span style="--i:1">I</span><span style="--i:2">T</span><span style="--i:3">Y</span><span style="--i:4">B</span><span style="--i:5">R</span><span style="--i:6">E</span><span style="--i:7">A</span><span style="--i:8">K</span></h1>
     <p class="lead">Пісочниця, де ти сам вирішуєш, що станеться з містом: сідай за кермо будь-якої техніки та дивись, як усе довкола розсипається по-справжньому.</p>
-    <div class="cta"><button class="btn" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Завантажити гру</button></div>
+    <div class="cta"><button class="btn" data-dl type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Завантажити гру</button></div>
     <div class="chips"><span>ПК</span><span>Android</span><span>Безкоштовно</span></div>
   </div>
 </header>
@@ -243,7 +289,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
     </div>
     <div class="reveal">
       <div class="wall" id="wall" role="button" tabindex="0" aria-label="Натисни, щоб зруйнувати стіну"></div>
-      <p class="hint">Натисни на стіну, щоб зруйнувати її</p>
+      <p class="hint">Натисни на стіну, щоб зруйнувати її • Зруйновано разів: <b id="boom-count">0</b></p>
     </div>
   </div>
 </section>
@@ -252,6 +298,56 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   <div class="wrap">
     <h2 class="reveal">Новини та оновлення</h2>
     <p class="sub reveal">Останні зміни в грі, релізи для ПК та Android і плани на наступні патчі.</p>
+
+    <div class="news-top reveal">
+      <div class="filters" role="group" aria-label="Фільтр новин">
+        <button class="chip-btn active" data-filter="all" type="button">Усі</button>
+        <button class="chip-btn" data-filter="hot" type="button">Оновлення</button>
+        <button class="chip-btn" data-filter="info" type="button">Інфо</button>
+      </div>
+      <input class="search-box" id="news-search" type="search" placeholder="Пошук по новинах...">
+    </div>
+
+    <!-- АДМІН-ПАНЕЛЬ ПУБЛІКАЦІЇ НОВИН -->
+    <div class="admin-panel" id="admin-panel">
+      <div class="admin-head">
+        <h3>Адмін-панель новин</h3>
+        <div class="admin-actions">
+          <button class="btn sm ghost" id="reset-news-btn" type="button">Скинути до базових</button>
+          <button class="btn sm danger" id="logout-btn" type="button">Вийти</button>
+        </div>
+      </div>
+      <form class="admin-form" id="news-form">
+        <div class="field">
+          <label for="n-title">Заголовок новини</label>
+          <input id="n-title" type="text" required placeholder="Наприклад: Патч 1.1.2 — нові танки та фізика">
+        </div>
+        <div class="field">
+          <label for="n-tag">Тег / версія</label>
+          <input id="n-tag" type="text" required placeholder="Наприклад: Версія 1.1.2">
+        </div>
+        <div class="field">
+          <label for="n-type">Категорія</label>
+          <select id="n-type">
+            <option value="hot">Оновлення (акцентний тег)</option>
+            <option value="info">Інфо (сталевий тег)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="n-date">Дата</label>
+          <input id="n-date" type="text" required>
+        </div>
+        <div class="field full">
+          <label for="n-text">Текст новини</label>
+          <textarea id="n-text" required placeholder="Опиши зміни, виправлення або анонс оновлення..."></textarea>
+        </div>
+        <div class="full admin-actions">
+          <button class="btn sm" type="submit">Опублікувати новину</button>
+          <span class="admin-msg" id="admin-msg"></span>
+        </div>
+      </form>
+    </div>
+
     <div class="news-grid" id="news-grid"></div>
   </div>
 </section>
@@ -268,11 +364,32 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   <div class="wrap">
     <h2 class="reveal">Місто чекає на тебе</h2>
     <p class="sub reveal" style="margin-inline:auto">Обери пристрій, завантаж гру та починай руйнувати.</p>
-    <button class="btn reveal" data-dl>Завантажити гру</button>
+    <button class="btn reveal" data-dl type="button">Завантажити гру</button>
   </div>
 </section>
 
 <footer>© 2026 CITYBREAK. Усі права захищені.</footer>
+
+<!-- МОДАЛКА АВТОРИЗАЦІЇ -->
+<div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="at">
+  <div class="box">
+    <button class="x" id="auth-close" aria-label="Закрити">&times;</button>
+    <h3 id="at">Вхід в акаунт</h3>
+    <p>Авторизуйся з правами адміністратора, щоб додавати та видаляти новини без редагування коду.</p>
+    <form class="auth-form" id="auth-form">
+      <div class="field">
+        <label for="auth-login">Логін</label>
+        <input id="auth-login" type="text" autocomplete="username" required placeholder="Введи логін">
+      </div>
+      <div class="field">
+        <label for="auth-pass">Пароль</label>
+        <input id="auth-pass" type="password" autocomplete="current-password" required placeholder="Введи пароль">
+      </div>
+      <div class="auth-err" id="auth-err"></div>
+      <button class="btn" type="submit">Увійти як адмін</button>
+    </form>
+  </div>
+</div>
 
 <!-- МОДАЛКА ВИБОРУ ПЛАТФОРМИ -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -281,14 +398,18 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
     <h3 id="mt">Де будеш грати?</h3>
     <p>Обери свій пристрій, і ми завантажимо потрібну версію.</p>
     <div class="opts">
-      <button class="opt" data-platform="pc">
+      <button class="opt" data-platform="pc" type="button">
         <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="25" rx="3"/><path d="M17 41h14M24 33v8"/></svg>
-        ПК<small>Windows</small>
+        ПК<small>Windows • v1.0</small>
       </button>
-      <button class="opt" data-platform="mobile">
+      <button class="opt" data-platform="mobile" type="button">
         <svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 38h6"/></svg>
-        Телефон<small>Android</small>
+        Телефон<small>Android • v1.0</small>
       </button>
+    </div>
+    <div class="copy-row">
+      <button class="copy-btn" data-copy="pc" type="button">Копіювати посилання ПК</button>
+      <button class="copy-btn" data-copy="mobile" type="button">Копіювати посилання Android</button>
     </div>
     <div class="thanks" id="thanks">Завантаження почалося. Дякуємо!</div>
   </div>
@@ -301,9 +422,18 @@ const FILES = {
   mobile: "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.0/Dron.Simulator.Mobile.apk"
 };
 
-/* ====== НОВИНИ (додавай нові об'єкти на початок списку) ====== */
-const NEWS = [
+/* ====== АДМІН-АКАУНТ ====== */
+const ADMIN_CREDS = {
+  login: "admin",
+  pass:  "CityBreak2026!"
+};
+
+const NEWS_STORAGE_KEY = "citybreak_news_v1";
+const SESSION_KEY = "citybreak_admin_auth_v1";
+
+const DEFAULT_NEWS = [
   {
+    id: "n-11",
     date: "29.11.2026",
     tag: "Версія 1.1",
     type: "hot",
@@ -311,6 +441,7 @@ const NEWS = [
     text: "Команда вже працює над свіжою версією 1.1 для всіх PC та Android!"
   },
   {
+    id: "n-10",
     date: "29.11.2026",
     tag: "Реліз v1.0",
     type: "hot",
@@ -318,6 +449,7 @@ const NEWS = [
     text: "Обидві збірки вже доступні для завантаження через сайт: зручний вибір платформи для Windows та Android."
   },
   {
+    id: "n-09",
     date: "29.11.2026",
     tag: "Сайт",
     type: "info",
@@ -326,20 +458,198 @@ const NEWS = [
   }
 ];
 
-/* Рендер новин */
+function loadNews(){
+  try{
+    const raw = localStorage.getItem(NEWS_STORAGE_KEY);
+    if(!raw) return [...DEFAULT_NEWS];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [...DEFAULT_NEWS];
+  }catch(_){
+    return [...DEFAULT_NEWS];
+  }
+}
+
+function saveNews(list){
+  try{ localStorage.setItem(NEWS_STORAGE_KEY, JSON.stringify(list)); }catch(_){}
+}
+
+function esc(str){
+  return String(str).replace(/[&<>"']/g, s => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[s]));
+}
+
+function todayStr(){
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  return `${dd}.${mm}.${d.getFullYear()}`;
+}
+
+/* Новини + фільтри + адмін-логіка */
 (function(){
-  const grid = document.getElementById('news-grid');
-  if(!grid) return;
-  grid.innerHTML = NEWS.map(item => `
-    <article class="news-card reveal">
-      <div class="news-meta">
-        <span class="tag ${item.type === 'info' ? 'info' : ''}">${item.tag}</span>
-        <time>${item.date}</time>
-      </div>
-      <h3>${item.title}</h3>
-      <p>${item.text}</p>
-    </article>
-  `).join('');
+  let newsList = loadNews();
+  let activeFilter = "all";
+  let searchQuery = "";
+  let isAdmin = sessionStorage.getItem(SESSION_KEY) === "1";
+
+  const grid = document.getElementById("news-grid");
+  const panel = document.getElementById("admin-panel");
+  const badge = document.getElementById("admin-badge");
+  const authBtn = document.getElementById("auth-btn");
+  const authModal = document.getElementById("auth-modal");
+  const authForm = document.getElementById("auth-form");
+  const authErr = document.getElementById("auth-err");
+  const newsForm = document.getElementById("news-form");
+  const adminMsg = document.getElementById("admin-msg");
+  const dateInput = document.getElementById("n-date");
+  const searchInput = document.getElementById("news-search");
+
+  if(dateInput) dateInput.value = todayStr();
+
+  function applyAdminUI(){
+    document.body.classList.toggle("is-admin", isAdmin);
+    if(panel) panel.classList.toggle("open", isAdmin);
+    if(badge) badge.style.display = isAdmin ? "inline-flex" : "none";
+    if(authBtn) authBtn.textContent = isAdmin ? "Адмінка" : "Авторизація";
+  }
+
+  function renderNews(){
+    if(!grid) return;
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = newsList.filter(item => {
+      const okType = activeFilter === "all" || item.type === activeFilter;
+      const okQuery = !q ||
+        String(item.title).toLowerCase().includes(q) ||
+        String(item.text).toLowerCase().includes(q) ||
+        String(item.tag).toLowerCase().includes(q);
+      return okType && okQuery;
+    });
+
+    if(!filtered.length){
+      grid.innerHTML = `<div class="empty-news">За цим фільтром або запитом новин поки немає.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(item => `
+      <article class="news-card reveal in">
+        <div class="news-meta">
+          <span class="tag ${item.type === "info" ? "info" : ""}">${esc(item.tag)}</span>
+          <time>${esc(item.date)}</time>
+        </div>
+        <h3>${esc(item.title)}</h3>
+        <p>${esc(item.text)}</p>
+        <div class="card-foot">
+          <span style="font-size:.78rem;color:var(--mute)">CITYBREAK</span>
+          <button class="del-btn" data-del="${esc(item.id)}" type="button">Видалити</button>
+        </div>
+      </article>
+    `).join("");
+
+    grid.querySelectorAll("[data-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-del");
+        newsList = newsList.filter(x => x.id !== id);
+        saveNews(newsList);
+        renderNews();
+      });
+    });
+  }
+
+  function openAuth(){
+    if(isAdmin){
+      panel?.classList.add("open");
+      document.getElementById("news")?.scrollIntoView({behavior:"smooth"});
+      return;
+    }
+    if(authErr) authErr.textContent = "";
+    authModal?.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("auth-login")?.focus();
+  }
+
+  function closeAuth(){
+    authModal?.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  authBtn?.addEventListener("click", openAuth);
+  document.getElementById("auth-close")?.addEventListener("click", closeAuth);
+  authModal?.addEventListener("click", e => { if(e.target === authModal) closeAuth(); });
+  addEventListener("keydown", e => { if(e.key === "Escape" && authModal?.classList.contains("open")) closeAuth(); });
+
+  authForm?.addEventListener("submit", e => {
+    e.preventDefault();
+    const login = document.getElementById("auth-login")?.value.trim() || "";
+    const pass = document.getElementById("auth-pass")?.value || "";
+    if(login === ADMIN_CREDS.login && pass === ADMIN_CREDS.pass){
+      isAdmin = true;
+      sessionStorage.setItem(SESSION_KEY, "1");
+      applyAdminUI();
+      closeAuth();
+      authForm.reset();
+      if(adminMsg) adminMsg.textContent = "Вхід виконано. Можна публікувати новини.";
+      document.getElementById("news")?.scrollIntoView({behavior:"smooth"});
+    }else if(authErr){
+      authErr.textContent = "Невірний логін або пароль.";
+    }
+  });
+
+  document.getElementById("logout-btn")?.addEventListener("click", () => {
+    isAdmin = false;
+    sessionStorage.removeItem(SESSION_KEY);
+    applyAdminUI();
+  });
+
+  newsForm?.addEventListener("submit", e => {
+    e.preventDefault();
+    if(!isAdmin) return;
+    const title = document.getElementById("n-title")?.value.trim() || "";
+    const tag = document.getElementById("n-tag")?.value.trim() || "Оновлення";
+    const type = document.getElementById("n-type")?.value === "info" ? "info" : "hot";
+    const date = document.getElementById("n-date")?.value.trim() || todayStr();
+    const text = document.getElementById("n-text")?.value.trim() || "";
+    if(!title || !text) return;
+
+    newsList.unshift({
+      id: "n-" + Date.now(),
+      date,
+      tag,
+      type,
+      title,
+      text
+    });
+    saveNews(newsList);
+    renderNews();
+    newsForm.reset();
+    if(dateInput) dateInput.value = todayStr();
+    if(adminMsg) adminMsg.textContent = "Новину опубліковано!";
+  });
+
+  document.getElementById("reset-news-btn")?.addEventListener("click", () => {
+    if(!isAdmin) return;
+    newsList = [...DEFAULT_NEWS];
+    saveNews(newsList);
+    renderNews();
+    if(adminMsg) adminMsg.textContent = "Список новин повернуто до початкового.";
+  });
+
+  document.querySelectorAll("[data-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.getAttribute("data-filter") || "all";
+      renderNews();
+    });
+  });
+
+  searchInput?.addEventListener("input", e => {
+    searchQuery = e.target.value || "";
+    renderNews();
+  });
+
+  applyAdminUI();
+  renderNews();
 })();
 
 /* Місто на фоні hero */
@@ -391,9 +701,11 @@ const NEWS = [
   document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
 })();
 
-/* Інтерактивна стіна */
+/* Інтерактивна стіна + лічильник руйнувань */
 (function(){
   const w=document.getElementById('wall');
+  const cntEl=document.getElementById('boom-count');
+  let booms=0;
   for(let i=0;i<48;i++){
     const b=document.createElement('b');
     b.style.setProperty('--x',(Math.random()*160-80)+'px');
@@ -405,13 +717,15 @@ const NEWS = [
   let busy=false;
   function go(){
     if(busy)return;busy=true;w.classList.add('boom');
+    booms+=1;
+    if(cntEl)cntEl.textContent=String(booms);
     setTimeout(()=>{w.classList.remove('boom');busy=false},2800);
   }
   w.addEventListener('click',go);
   w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
 })();
 
-/* Модалка + завантаження */
+/* Модалка + завантаження + копіювання посилань */
 (function(){
   const m=document.getElementById('modal'),t=document.getElementById('thanks');
   const open=()=>{t.classList.remove('show');m.classList.add('open');document.body.style.overflow='hidden'};
@@ -419,17 +733,25 @@ const NEWS = [
   document.querySelectorAll('[data-dl]').forEach(b=>b.addEventListener('click',open));
   document.getElementById('close').addEventListener('click',close);
   m.addEventListener('click',e=>{if(e.target===m)close()});
-  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape' && m.classList.contains('open'))close()});
   document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
     const url=FILES[o.dataset.platform];
     const a=document.createElement('a');
     a.href=url;a.download=url.split('/').pop();
     document.body.appendChild(a);a.click();a.remove();
+    t.textContent="Завантаження почалося. Дякуємо!";
     t.classList.add('show');
     setTimeout(close,2200);
+  }));
+  document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>{
+    const url=FILES[btn.getAttribute('data-copy')];
+    if(!url)return;
+    navigator.clipboard?.writeText(url).catch(()=>{});
+    t.textContent="Посилання скопійовано в буфер обміну.";
+    t.classList.add('show');
   }));
 })();
 </script>
 </body>
 </html>
-```[cite: 5, 10]
+```[cite: 20]
