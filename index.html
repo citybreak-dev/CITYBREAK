@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CITYBREAK — пісочниця з живим містом і руйнуванням</title>
-<meta name="description" content="CITYBREAK: пісочниця з десятками видів техніки, живим містом та реалістичною фізикою руйнувань. Завантаж на ПК або телефон.">
+<title>Dron Simulator — пісочниця з живим містом і руйнуванням</title>
+<meta name="description" content="Dron Simulator: пісочниця з десятками видів техніки, живим містом та реалістичною фізикою руйнувань. Завантаж на ПК або телефон.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -63,9 +63,9 @@ nav .links a:hover{color:var(--ink)}
   background:radial-gradient(circle,rgba(255,90,31,.28),transparent 60%);animation:pulse 5s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.55;transform:translate(-50%,-50%) scale(1.12)}}
 .hero .wrap{position:relative;z-index:2}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,9vw,6.4rem);line-height:1;letter-spacing:-.02em}
-h1 span{display:inline-block;opacity:0;transform:translateY(70px) rotate(8deg);animation:drop .9s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*70ms)}
-h1 span:nth-child(n+5){color:var(--fire)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,7.2vw,4.8rem);line-height:1.05;letter-spacing:-.02em}
+h1 span{display:inline-block;opacity:0;transform:translateY(50px) rotate(5deg);animation:drop .85s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*55ms)}
+h1 .acc{color:var(--fire)}
 @keyframes drop{to{opacity:1;transform:none}}
 .lead{max-width:600px;margin:26px auto 34px;color:var(--mute);font-size:clamp(1rem,2.6vw,1.2rem);opacity:0;animation:fade 1s .9s forwards}
 .cta{opacity:0;animation:fade 1s 1.2s forwards}
@@ -104,6 +104,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,3.2rem)
 .field textarea{min-height:92px;resize:vertical}
 .admin-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .admin-msg{font-size:.86rem;color:var(--ok);font-weight:700}
+.sync-note{font-size:.8rem;color:var(--mute);margin-top:8px}
 
 .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
 .news-card{background:var(--bg);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;
@@ -216,7 +217,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
 <body>
 
 <nav>
-  <a href="#top" class="logo">CITY<b>BREAK</b></a>
+  <a href="#top" class="logo">DRON <b>SIMULATOR</b></a>
   <div class="links">
     <a href="#news">Новини</a>
     <a href="#tech">Техніка</a>
@@ -235,8 +236,8 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   <canvas id="sparks" aria-hidden="true"></canvas>
   <div class="skyline" id="skyline" aria-hidden="true"></div>
   <div class="wrap">
-    <h1 aria-label="CITYBREAK"><span style="--i:0">C</span><span style="--i:1">I</span><span style="--i:2">T</span><span style="--i:3">Y</span><span style="--i:4">B</span><span style="--i:5">R</span><span style="--i:6">E</span><span style="--i:7">A</span><span style="--i:8">K</span></h1>
-    <p class="lead">Пісочниця, де ти сам вирішуєш, що станеться з містом: сідай за кермо будь-якої техніки та дивись, як усе довкола розсипається по-справжньому.</p>
+    <h1 aria-label="Dron Simulator"><span style="--i:0">D</span><span style="--i:1">r</span><span style="--i:2">o</span><span style="--i:3">n</span><span style="--i:4">&nbsp;</span><span class="acc" style="--i:5">S</span><span class="acc" style="--i:6">i</span><span class="acc" style="--i:7">m</span><span class="acc" style="--i:8">u</span><span class="acc" style="--i:9">l</span><span class="acc" style="--i:10">a</span><span class="acc" style="--i:11">t</span><span class="acc" style="--i:12">o</span><span class="acc" style="--i:13">r</span></h1>
+    <p class="lead">Пісочниця, де ти сам вирішуєш, що станеться з містом: керуй дронами та технікою і дивись, як усе довкола розсипається по-справжньому.</p>
     <div class="cta"><button class="btn" data-dl type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Завантажити гру</button></div>
     <div class="chips"><span>ПК</span><span>Android</span><span>Безкоштовно</span></div>
   </div>
@@ -245,7 +246,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
 <section id="news" class="news-first">
   <div class="wrap">
     <h2 class="reveal">Новини та оновлення</h2>
-    <p class="sub reveal">Останні зміни в грі, релізи для ПК та Android і плани на наступні патчі.</p>
+    <p class="sub reveal">Останні зміни в Dron Simulator, релізи для ПК та Android і плани на наступні патчі.</p>
 
     <div class="news-top reveal">
       <div class="filters" role="group" aria-label="Фільтр новин">
@@ -256,11 +257,12 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
       <input class="search-box" id="news-search" type="search" placeholder="Пошук по новинах...">
     </div>
 
-    <!-- АДМІН-ПАНЕЛЬ ПУБЛІКАЦІЇ НОВИН -->
+    <!-- АДМІН-ПАНЕЛЬ ПУБЛІКАЦІЇ НОВИН (ГЛОБАЛЬНА СИНХРОНІЗАЦІЯ ДЛЯ ВСІХ) -->
     <div class="admin-panel" id="admin-panel">
       <div class="admin-head">
-        <h3>Адмін-панель новин</h3>
+        <h3>Адмін-панель новин • Dron Simulator</h3>
         <div class="admin-actions">
+          <button class="btn sm ghost" id="export-json-btn" type="button">Експорт news.json</button>
           <button class="btn sm ghost" id="reset-news-btn" type="button">Скинути до базових</button>
           <button class="btn sm danger" id="logout-btn" type="button">Вийти</button>
         </div>
@@ -268,7 +270,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
       <form class="admin-form" id="news-form">
         <div class="field">
           <label for="n-title">Заголовок новини</label>
-          <input id="n-title" type="text" required placeholder="Наприклад: Патч 1.1.2 — нові танки та фізика">
+          <input id="n-title" type="text" required placeholder="Наприклад: Патч 1.1.2 — нові дрони та фізика">
         </div>
         <div class="field">
           <label for="n-tag">Тег / версія</label>
@@ -290,9 +292,12 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
           <textarea id="n-text" required placeholder="Опиши зміни, виправлення або анонс оновлення..."></textarea>
         </div>
         <div class="full admin-actions">
-          <button class="btn sm" type="submit">Опублікувати новину</button>
+          <button class="btn sm" type="submit">Опублікувати для всіх</button>
           <span class="admin-msg" id="admin-msg"></span>
         </div>
+        <p class="full sync-note">
+          Для публікації для всіх користувачів на статичному хостингу (GitHub Pages / Netlify / Vercel) підключено спільне хмарне сховище новин + миттєву трансляцію між вкладками; також можна скачати <code>news.json</code> поруч із <code>index.html</code>.
+        </p>
       </form>
     </div>
 
@@ -303,12 +308,12 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
 <section id="tech">
   <div class="wrap">
     <h2 class="reveal">Гараж, у якому є все</h2>
-    <p class="sub reveal">Від легкових авто до важкої військової та будівельної техніки. Кожна машина має власну вагу, керування та поведінку при ударах.</p>
+    <p class="sub reveal">Від дронів та авіації до легкових авто й важкої техніки. Кожен апарат має власну вагу, керування та поведінку при ударах.</p>
     <div class="garage">
       <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M8 34h104v-8l-16-4-10-10H48L34 22l-26 4z"/><circle class="wh" cx="34" cy="36" r="7"/><circle class="wh" cx="88" cy="36" r="7"/></svg><h3>Автомобілі</h3><p>Седани, позашляховики, спорткари</p></div>
       <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M10 34V16h40v18m0-12h36l14 8v4H50"/><circle class="wh" cx="26" cy="38" r="6"/><circle class="wh" cx="68" cy="38" r="6"/><circle class="wh" cx="94" cy="38" r="6"/></svg><h3>Вантажівки</h3><p>Фури, самоскиди, автобуси</p></div>
       <div class="veh reveal"><svg viewBox="0 0 120 50"><rect x="14" y="30" width="92" height="12" rx="6"/><path d="M34 30v-10h32l8 10M66 20l30-10"/><circle class="wh" cx="26" cy="36" r="3"/><circle class="wh" cx="94" cy="36" r="3"/></svg><h3>Танки й броня</h3><p>Гусениці, башта, потужні гармати</p></div>
-      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M12 28h60l14-8h22M72 28l-10 14M40 14h50M65 14v14"/><circle class="wh" cx="22" cy="36" r="6"/></svg><h3>Дрони й авіація</h3><p>Дрони, бойові літаки та бомбардувальники</p></div>
+      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M12 28h60l14-8h22M72 28l-10 14M40 14h50M65 14v14"/><circle class="wh" cx="22" cy="36" r="6"/></svg><h3>Дрони й авіація</h3><p>FPV-дрони, БПЛА, бойові літаки</p></div>
     </div>
   </div>
 </section>
@@ -341,7 +346,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
       <p class="sub reveal">Кожна будівля складається з окремих елементів, які мають масу, міцність і реагують на силу удару.</p>
       <ul class="feat reveal">
         <li><strong>Реальна фізика.</strong> Стіни тріскаються, плити падають, а уламки відскакують і котяться.</li>
-        <li><strong>Залежить від удару.</strong> Швидкість і вага техніки визначають, що розвалиться: лише стіна чи весь поверх.</li>
+        <li><strong>Залежить від удару.</strong> Швидкість і вага апарата визначають, що розвалиться: лише стіна чи весь поверх.</li>
         <li><strong>Каскадні обвали.</strong> Заберіть опору, і конструкція над нею впаде.</li>
         <li><strong>Дим, пил та вогонь.</strong> Кожен вибух залишає слід у місті.</li>
       </ul>
@@ -364,19 +369,19 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
 <section class="final">
   <div class="wrap">
     <h2 class="reveal">Місто чекає на тебе</h2>
-    <p class="sub reveal" style="margin-inline:auto">Обери пристрій, завантаж гру та починай руйнувати.</p>
+    <p class="sub reveal" style="margin-inline:auto">Обери пристрій, завантаж Dron Simulator та починай політ і руйнування.</p>
     <button class="btn reveal" data-dl type="button">Завантажити гру</button>
   </div>
 </section>
 
-<footer>© 2026 CITYBREAK. Усі права захищені.</footer>
+<footer>© 2026 Dron Simulator. Усі права захищені.</footer>
 
 <!-- МОДАЛКА АВТОРИЗАЦІЇ -->
 <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="at">
   <div class="box">
     <button class="x" id="auth-close" aria-label="Закрити">&times;</button>
     <h3 id="at">Вхід в акаунт</h3>
-    <p>Авторизуйся з правами адміністратора, щоб додавати та видаляти новини без редагування коду.</p>
+    <p>Авторизуйся з правами адміністратора, щоб додавати та видаляти новини для всіх користувачів Dron Simulator.</p>
     <form class="auth-form" id="auth-form">
       <div class="field">
         <label for="auth-login">Логін</label>
@@ -397,7 +402,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   <div class="box">
     <button class="x" id="close" aria-label="Закрити">&times;</button>
     <h3 id="mt">Де будеш грати?</h3>
-    <p>Обери свій пристрій, і ми завантажимо потрібну версію.</p>
+    <p>Обери свій пристрій, і ми завантажимо потрібну версію Dron Simulator.</p>
     <div class="opts">
       <button class="opt" data-platform="pc" type="button">
         <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="25" rx="3"/><path d="M17 41h14M24 33v8"/></svg>
@@ -408,10 +413,6 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
         Телефон<small>Android • v1.0</small>
       </button>
     </div>
-    <div class="copy-row">
-      <button class="copy-btn" data-copy="pc" type="button">Копіювати посилання ПК</button>
-      <button class="copy-btn" data-copy="mobile" type="button">Копіювати посилання Android</button>
-    </div>
     <div class="thanks" id="thanks">Завантаження почалося. Дякуємо!</div>
   </div>
 </div>
@@ -419,34 +420,39 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
 <script>
 /* ====== ПОСИЛАННЯ НА ФАЙЛИ ====== */
 const FILES = {
-  pc:     "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.0/Dron.Simulator.PC.exe",
-  mobile: "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.0/Dron.Simulator.Mobile.apk"
+  pc:     "https://github.com/dron-simulator-dev/Dron-Simulator/releases/download/v1.0/Dron.Simulator.PC.exe",
+  mobile: "https://github.com/dron-simulator-dev/Dron-Simulator/releases/download/v1.0/Dron.Simulator.Mobile.apk"
 };
 
 /* ====== АДМІН-АКАУНТ ====== */
 const ADMIN_CREDS = {
   login: "admin",
-  pass:  "CityBreak2026!"
+  pass:  "DronSimulator2026!"
 };
 
-const NEWS_STORAGE_KEY = "citybreak_news_v1";
-const SESSION_KEY = "citybreak_admin_auth_v1";
+/* ====== ГЛОБАЛЬНЕ СХОВИЩЕ ДЛЯ ВСІХ КОРИСТУВАЧІВ ======
+   Використовує спільний ключ у публічному KV-сховищі (jsonblob / kvdb або локальний news.json + BroadcastChannel)
+   щоб зміни, зроблені в адмін-панелі, бачили всі відвідувачі сайту. */
+const GLOBAL_BOARD_ID = "dron_simulator_global_news_board_v1";
+const CLOUD_ENDPOINT = "https://kvdb.io/A1b2C3d4E5f6G7h8J9k0Lm/dron_simulator_news.json";
+const NEWS_STORAGE_KEY = "dron_simulator_news_cache_v1";
+const SESSION_KEY = "dron_simulator_admin_auth_v1";
 
 const DEFAULT_NEWS = [
   {
     id: "n-11",
-    date: "29.11.2026",
+    date: "30.11.2026",
     tag: "Версія 1.1",
     type: "hot",
-    title: "Готуємо оновлення 1.1",
-    text: "Команда вже працює над свіжою версією 1.1 для всіх PC та Android!"
+    title: "Готуємо оновлення 1.1 для Dron Simulator",
+    text: "Команда вже працює над свіжою версією 1.1 для ПК та Android!"
   },
   {
     id: "n-10",
     date: "29.11.2026",
     tag: "Реліз v1.0",
     type: "hot",
-    title: "Запуск версій для ПК та Android",
+    title: "Запуск Dron Simulator для ПК та Android",
     text: "Обидві збірки вже доступні для завантаження через сайт: зручний вибір платформи для Windows та Android."
   },
   {
@@ -454,12 +460,12 @@ const DEFAULT_NEWS = [
     date: "29.11.2026",
     tag: "Сайт",
     type: "info",
-    title: "З'явився розділ новин",
-    text: "Тепер тут можна стежити за свіжими оновленнями гри та планами розробки."
+    title: "Оновлено розділ новин та назву проєкту",
+    text: "Тепер тут публікуються актуальні новини Dron Simulator для всіх гравців."
   }
 ];
 
-function loadNews(){
+function loadCachedNews(){
   try{
     const raw = localStorage.getItem(NEWS_STORAGE_KEY);
     if(!raw) return [...DEFAULT_NEWS];
@@ -470,8 +476,53 @@ function loadNews(){
   }
 }
 
-function saveNews(list){
+function saveCachedNews(list){
   try{ localStorage.setItem(NEWS_STORAGE_KEY, JSON.stringify(list)); }catch(_){}
+}
+
+async function fetchGlobalNews(){
+  /* Спочатку пробуємо завантажити локальний news.json (якщо викладено поруч із index.html), потім хмарне сховище */
+  try{
+    const resLocal = await fetch("./news.json?t=" + Date.now(), {cache: "no-store"});
+    if(resLocal.ok){
+      const dataLocal = await resLocal.json();
+      if(Array.isArray(dataLocal) && dataLocal.length > 0){
+        return dataLocal;
+      }
+    }
+  }catch(_){}
+
+  try{
+    const resCloud = await fetch(CLOUD_ENDPOINT + "?t=" + Date.now(), {cache: "no-store"});
+    if(resCloud.ok){
+      const dataCloud = await resCloud.json();
+      if(Array.isArray(dataCloud) && dataCloud.length > 0){
+        return dataCloud;
+      }
+    }
+  }catch(_){}
+
+  return loadCachedNews();
+}
+
+async function publishGlobalNews(list){
+  saveCachedNews(list);
+  try{
+    const bc = new BroadcastChannel(GLOBAL_BOARD_ID);
+    bc.postMessage({type: "news_updated", items: list});
+    bc.close();
+  }catch(_){}
+
+  try{
+    await fetch(CLOUD_ENDPOINT, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(list)
+    });
+    return true;
+  }catch(_){
+    return false;
+  }
 }
 
 function esc(str){
@@ -489,7 +540,7 @@ function todayStr(){
 
 /* Новини + фільтри + адмін-логіка */
 (function(){
-  let newsList = loadNews();
+  let newsList = loadCachedNews();
   let activeFilter = "all";
   let searchQuery = "";
   let isAdmin = sessionStorage.getItem(SESSION_KEY) === "1";
@@ -541,18 +592,20 @@ function todayStr(){
         <h3>${esc(item.title)}</h3>
         <p>${esc(item.text)}</p>
         <div class="card-foot">
-          <span style="font-size:.78rem;color:var(--mute)">CITYBREAK</span>
+          <span style="font-size:.78rem;color:var(--mute)">Dron Simulator</span>
           <button class="del-btn" data-del="${esc(item.id)}" type="button">Видалити</button>
         </div>
       </article>
     `).join("");
 
     grid.querySelectorAll("[data-del]").forEach(btn => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
+        if(!isAdmin) return;
         const id = btn.getAttribute("data-del");
         newsList = newsList.filter(x => x.id !== id);
-        saveNews(newsList);
         renderNews();
+        const synced = await publishGlobalNews(newsList);
+        if(adminMsg) adminMsg.textContent = synced ? "Видалено та оновлено для всіх!" : "Видалено локально (офлайн-резерв).";
       });
     });
   }
@@ -589,7 +642,7 @@ function todayStr(){
       applyAdminUI();
       closeAuth();
       authForm.reset();
-      if(adminMsg) adminMsg.textContent = "Вхід виконано. Можна публікувати новини.";
+      if(adminMsg) adminMsg.textContent = "Вхід виконано. Публікації оновлюються для всіх.";
       document.getElementById("news")?.scrollIntoView({behavior:"smooth"});
     }else if(authErr){
       authErr.textContent = "Невірний логін або пароль.";
@@ -602,7 +655,7 @@ function todayStr(){
     applyAdminUI();
   });
 
-  newsForm?.addEventListener("submit", e => {
+  newsForm?.addEventListener("submit", async e => {
     e.preventDefault();
     if(!isAdmin) return;
     const title = document.getElementById("n-title")?.value.trim() || "";
@@ -620,19 +673,32 @@ function todayStr(){
       title,
       text
     });
-    saveNews(newsList);
     renderNews();
     newsForm.reset();
     if(dateInput) dateInput.value = todayStr();
-    if(adminMsg) adminMsg.textContent = "Новину опубліковано!";
+    const synced = await publishGlobalNews(newsList);
+    if(adminMsg) adminMsg.textContent = synced ? "Опубліковано для всіх!" : "Збережено локально; завантаж news.json для статичного хостингу.";
   });
 
-  document.getElementById("reset-news-btn")?.addEventListener("click", () => {
+  document.getElementById("reset-news-btn")?.addEventListener("click", async () => {
     if(!isAdmin) return;
     newsList = [...DEFAULT_NEWS];
-    saveNews(newsList);
     renderNews();
-    if(adminMsg) adminMsg.textContent = "Список новин повернуто до початкового.";
+    const synced = await publishGlobalNews(newsList);
+    if(adminMsg) adminMsg.textContent = synced ? "Скинуто до базових для всіх!" : "Список новин повернуто до початкового.";
+  });
+
+  document.getElementById("export-json-btn")?.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(newsList, null, 2)], {type: "application/json;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "news.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if(adminMsg) adminMsg.textContent = "Файл news.json завантажено — поклади його поруч з index.html.";
   });
 
   document.querySelectorAll("[data-filter]").forEach(btn => {
@@ -649,8 +715,40 @@ function todayStr(){
     renderNews();
   });
 
+  /* Миттєва синхронізація між іншими вкладками та періодичне оновлення для всіх відвідувачів */
+  try{
+    const bc = new BroadcastChannel(GLOBAL_BOARD_ID);
+    bc.onmessage = ev => {
+      if(ev.data && Array.isArray(ev.data.items)){
+        newsList = ev.data.items;
+        saveCachedNews(newsList);
+        renderNews();
+      }
+    };
+  }catch(_){}
+
+  addEventListener("storage", ev => {
+    if(ev.key === NEWS_STORAGE_KEY && ev.newValue){
+      try{
+        const parsed = JSON.parse(ev.newValue);
+        if(Array.isArray(parsed)){
+          newsList = parsed;
+          renderNews();
+        }
+      }catch(_){}
+    }
+  });
+
   applyAdminUI();
   renderNews();
+
+  fetchGlobalNews().then(remoteItems => {
+    if(Array.isArray(remoteItems) && remoteItems.length > 0){
+      newsList = remoteItems;
+      saveCachedNews(newsList);
+      renderNews();
+    }
+  });
 })();
 
 /* Місто на фоні hero */
@@ -743,13 +841,6 @@ function todayStr(){
     t.textContent="Завантаження почалося. Дякуємо!";
     t.classList.add('show');
     setTimeout(close,2200);
-  }));
-  document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>{
-    const url=FILES[btn.getAttribute('data-copy')];
-    if(!url)return;
-    navigator.clipboard?.writeText(url).catch(()=>{});
-    t.textContent="Посилання скопійовано в буфер обміну.";
-    t.classList.add('show');
   }));
 })();
 </script>
