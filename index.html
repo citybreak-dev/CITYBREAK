@@ -248,6 +248,182 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ====== WINTER THEME, FROST & MOTION FX ====== */
+:root{
+  --frost:#b8ecff;
+  --ice:#68c8f8;
+  --aurora:#38bdf8;
+}
+
+@keyframes frostPulse{
+  0%,100%{box-shadow:0 0 0 1px rgba(184,236,255,.18),0 10px 28px rgba(56,189,248,.14)}
+  50%{box-shadow:0 0 24px 2px rgba(184,236,255,.32),0 14px 36px rgba(255,182,39,.22)}
+}
+
+@keyframes floatSlow{
+  0%,100%{transform:translateY(0px) rotate(0deg)}
+  50%{transform:translateY(-6px) rotate(1.2deg)}
+}
+
+@keyframes shimmerSweep{
+  0%{transform:translateX(-140%) skewX(-18deg)}
+  100%{transform:translateX(280%) skewX(-18deg)}
+}
+
+@keyframes snowCapBob{
+  0%,100%{transform:scaleY(1)}
+  50%{transform:scaleY(1.08)}
+}
+
+@keyframes carSkid{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  25%{transform:translateY(-1.5px) rotate(-0.8deg)}
+  75%{transform:translateY(1px) rotate(0.8deg)}
+}
+
+body.winter-mode{
+  background:
+    radial-gradient(circle at 18% 8%, rgba(104,200,248,.12), transparent 36%),
+    radial-gradient(circle at 84% 14%, rgba(255,182,39,.09), transparent 34%),
+    linear-gradient(180deg, #0d131a 0%, #12100e 45%, #0c1218 100%);
+}
+
+/* Зимовий оверлей-снігопад поверх усього сайту */
+#winter-snow-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:45;
+}
+
+/* Легкий іній по краях екрану */
+body.winter-mode::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:42;
+  box-shadow:
+    inset 0 0 90px rgba(130, 210, 255, 0.12),
+    inset 0 2px 24px rgba(210, 245, 255, 0.16);
+}
+
+/* Зимовий бейдж та кнопка перемикача зими/снігу */
+.winter-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 11px;
+  border-radius:999px;
+  font-size:.76rem;
+  font-weight:700;
+  color:#d9f4ff;
+  background:rgba(104,200,248,.14);
+  border:1px solid rgba(184,236,255,.32);
+  animation:floatSlow 3.6s ease-in-out infinite;
+  white-space:nowrap;
+}
+
+.winter-toggle{
+  background:rgba(184,236,255,.08);
+  color:#d9f4ff;
+  border:1px solid rgba(184,236,255,.28);
+  box-shadow:none;
+}
+.winter-toggle:hover{
+  background:rgba(184,236,255,.18);
+  border-color:var(--frost);
+  box-shadow:0 0 18px rgba(184,236,255,.25);
+}
+.winter-toggle.off{
+  opacity:.65;
+}
+
+/* Снігові шапки на будівлях у hero та секції міста */
+body.winter-mode .skyline i{
+  background:linear-gradient(180deg, #e8f7ff 0 9%, #2b3540 9% 22%, #1b222a 100%);
+  border-top:3px solid #eefaff;
+  box-shadow:0 -2px 10px rgba(184,236,255,.25);
+}
+
+body.winter-mode .bld{
+  background:linear-gradient(180deg, #2d3844, #1b222a);
+  border-top:5px solid #e6f6ff;
+  box-shadow:0 -3px 12px rgba(184,236,255,.22);
+}
+
+body.winter-mode .road{
+  background:linear-gradient(180deg, #1b242d, #11171d);
+  border-top:2px solid rgba(225,246,255,.45);
+}
+body.winter-mode .road:after{
+  background:repeating-linear-gradient(90deg, #9be2ff 0 22px, transparent 22px 48px);
+  opacity:.75;
+}
+body.winter-mode .car{
+  animation:drive linear infinite, carSkid 1.6s ease-in-out infinite;
+}
+
+/* Анімації для карток, кнопок і стіни */
+.btn{
+  position:relative;
+  overflow:hidden;
+}
+.btn::after{
+  content:"";
+  position:absolute;
+  top:-40%;
+  left:-60%;
+  width:42%;
+  height:180%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+  transform:skewX(-18deg);
+  pointer-events:none;
+  opacity:0;
+}
+.btn:hover::after{
+  opacity:1;
+  animation:shimmerSweep .85s ease forwards;
+}
+
+body.winter-mode .veh{
+  background:linear-gradient(170deg, rgba(184,236,255,.06), var(--bg2) 48%);
+  border-color:rgba(184,236,255,.14);
+}
+body.winter-mode .veh:hover{
+  border-color:var(--frost);
+  box-shadow:0 12px 28px rgba(104,200,248,.18);
+}
+
+body.winter-mode .wall b{
+  background:linear-gradient(180deg, #e7f6ff 0 24%, #8b5a3c 24% 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+/* Підказка зимових ефектів біля стіни */
+.fx-bar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-top:12px;
+}
+.fx-chip{
+  font-size:.78rem;
+  padding:5px 11px;
+  border-radius:999px;
+  background:rgba(184,236,255,.08);
+  border:1px solid rgba(184,236,255,.22);
+  color:#d4f1ff;
+}
+
+@media(max-width:860px){
+  .winter-badge{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -261,7 +437,9 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
     <a href="#physics">Руйнування</a>
   </div>
   <div class="nav-actions">
+    <span class="winter-badge">❄ ЗИМОВИЙ ПАТЧ</span>
     <span class="auth-pill" id="admin-badge" style="display:none">ADMIN</span>
+    <button class="btn sm winter-toggle" id="winter-toggle" type="button">❄ Зима: УВІМК</button>
     <button class="btn sm ghost" id="auth-btn" type="button">Авторизація</button>
     <button class="btn sm" data-dl type="button">Завантажити</button>
   </div>
@@ -269,7 +447,8 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
 
 <header class="hero" id="top">
   <div class="glow"></div>
-  <canvas id="sparks" aria-hidden="true"></canvas>
+  <canvas id="winter-snow-canvas" aria-hidden="true"></canvas>
+<canvas id="sparks" aria-hidden="true"></canvas>
   <div class="skyline" id="skyline" aria-hidden="true"></div>
   <div class="wrap">
     <h1 aria-label="Dron Simulator"><span style="--i:0">D</span><span style="--i:1">r</span><span style="--i:2">o</span><span style="--i:3">n</span><span style="--i:4">&nbsp;</span><span class="acc" style="--i:5">S</span><span class="acc" style="--i:6">i</span><span class="acc" style="--i:7">m</span><span class="acc" style="--i:8">u</span><span class="acc" style="--i:9">l</span><span class="acc" style="--i:10">a</span><span class="acc" style="--i:11">t</span><span class="acc" style="--i:12">o</span><span class="acc" style="--i:13">r</span></h1>
@@ -390,6 +569,7 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
     <div class="reveal">
       <div class="wall" id="wall" role="button" tabindex="0" aria-label="Натисни, щоб зруйнувати стіну"></div>
       <p class="hint">Натисни на стіну, щоб зруйнувати її • Зруйновано разів: <b id="boom-count">0</b></p>
+      <div class="fx-bar" aria-hidden="true"><span class="fx-chip">❄ Снігопад</span><span class="fx-chip">💥 Вибухові іскри</span><span class="fx-chip">✨ Зимові відблиски</span></div>
     </div>
   </div>
 </section>
@@ -884,6 +1064,145 @@ function todayStr(){
     setTimeout(close,2200);
   }));
 })();
+</script>
+<script>
+
+/* ====== ЗИМОВИЙ СНІГОПАД, ІСКРИ ПРИ КЛІКУ ТА ПАРАЛАКС ====== */
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const toggleBtn = document.getElementById('winter-toggle');
+  const canvas = document.getElementById('winter-snow-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let snowEnabled = !reduce;
+  let w = 0, h = 0;
+  let flakes = [];
+  let bursts = [];
+
+  function resize(){
+    w = canvas.width = innerWidth;
+    h = canvas.height = innerHeight;
+  }
+
+  function makeFlake(randomY){
+    const depth = Math.random();
+    return {
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : -12 - Math.random() * 40,
+      r: 1.4 + depth * 3.4,
+      vy: 0.7 + depth * 1.9,
+      vx: -0.35 + depth * 0.85,
+      swayPhase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.8 + Math.random() * 1.4,
+      alpha: 0.25 + depth * 0.65
+    };
+  }
+
+  function initFlakes(){
+    const count = innerWidth < 700 ? 65 : 140;
+    flakes = [];
+    for(let i = 0; i < count; i++){
+      flakes.push(makeFlake(true));
+    }
+  }
+
+  function spawnBurst(x, y, cold){
+    const n = 16;
+    for(let i = 0; i < n; i++){
+      const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.35;
+      const spd = 1.6 + Math.random() * 4.2;
+      bursts.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.2,
+        r: 2 + Math.random() * 2.5,
+        life: 1,
+        color: cold ? '#b8ecff' : '#ffb627'
+      });
+    }
+  }
+
+  function setSnowState(active){
+    snowEnabled = active;
+    document.body.classList.toggle('winter-mode', active);
+    if(toggleBtn){
+      toggleBtn.classList.toggle('off', !active);
+      toggleBtn.textContent = active ? '❄ Зима: УВІМК' : '❄ Зима: ВИМК';
+    }
+  }
+
+  resize();
+  initFlakes();
+  setSnowState(snowEnabled);
+
+  addEventListener('resize', () => { resize(); initFlakes(); });
+  toggleBtn?.addEventListener('click', () => setSnowState(!snowEnabled));
+
+  /* Іскри та сніжинки при кліку по сторінці */
+  addEventListener('pointerdown', e => {
+    if(reduce) return;
+    if(e.target.closest('button, a, input, textarea, select')) return;
+    spawnBurst(e.clientX, e.clientY, snowEnabled);
+  });
+
+  /* Легкий паралакс для шару снігу та сяйва */
+  let pointerX = 0, pointerY = 0;
+  addEventListener('pointermove', e => {
+    pointerX = (e.clientX / Math.max(1, innerWidth) - 0.5) * 18;
+    pointerY = (e.clientY / Math.max(1, innerHeight) - 0.5) * 10;
+  }, {passive: true});
+
+  let lastT = performance.now();
+  function loop(now){
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+
+    ctx.clearRect(0, 0, w, h);
+
+    if(snowEnabled && !reduce){
+      for(const f of flakes){
+        f.swayPhase += f.swaySpeed * dt;
+        f.y += f.vy * 60 * dt;
+        f.x += (f.vx + Math.sin(f.swayPhase) * 0.45 + pointerX * 0.015) * 60 * dt;
+
+        if(f.y > h + 16){
+          Object.assign(f, makeFlake(false));
+        }
+        if(f.x > w + 16) f.x = -12;
+        if(f.x < -16) f.x = w + 12;
+
+        ctx.globalAlpha = f.alpha;
+        ctx.fillStyle = '#e9f7ff';
+        ctx.beginPath();
+        ctx.arc(f.x, f.y + pointerY * 0.15, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for(let i = bursts.length - 1; i >= 0; i--){
+      const b = bursts[i];
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vy += 0.14;
+      b.life -= 0.032;
+      if(b.life <= 0){
+        bursts.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = Math.max(0, b.life);
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
 </script>
 </body>
 </html>
