@@ -1131,9 +1131,8 @@ function todayStr(){
   document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
     const plat=o.dataset.platform;
     const url=FILES[plat];
-    const a=document.createElement('a');
-    a.href=url;a.download=url.split('/').pop();
-    document.body.appendChild(a);a.click();a.remove();
+        window.open(url, '_blank', 'noopener,noreferrer');
+    
     t.textContent=plat==='mobile'
       ? "Завантаження Dron Simulator v1.2 для Android почалося!"
       : "Завантаження Dron Simulator v1.2 для ПК почалося!";
