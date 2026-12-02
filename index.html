@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dron Simulator — пісочниця з живим містом і руйнуванням</title>
-<meta name="description" content="Dron Simulator: пісочниця з десятками видів техніки, живим містом та реалістичною фізикою руйнувань. Завантаж на ПК або телефон.">
+<title>Dron Simulator — пісочниця з живим містом і руйнуванням (v1.2)</title>
+<meta name="description" content="Dron Simulator v1.2: оновлення вже у грі! Пісочниця з технікою, живим містом, зимовою атмосферою та реалістичною фізикою руйнувань для ПК та Android.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -67,16 +67,17 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,7.2vw,4.8rem)
 h1 span{display:inline-block;opacity:0;transform:translateY(50px) rotate(5deg);animation:drop .85s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*55ms)}
 h1 .acc{color:var(--fire)}
 @keyframes drop{to{opacity:1;transform:none}}
-.lead{max-width:600px;margin:26px auto 34px;color:var(--mute);font-size:clamp(1rem,2.6vw,1.2rem);opacity:0;animation:fade 1s .9s forwards}
-.cta{opacity:0;animation:fade 1s 1.2s forwards}
+.lead{max-width:620px;margin:26px auto 34px;color:var(--mute);font-size:clamp(1rem,2.6vw,1.2rem);opacity:0;animation:fade 1s .9s forwards}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;opacity:0;animation:fade 1s 1.2s forwards}
 @keyframes fade{to{opacity:1}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px;opacity:0;animation:fade 1s 1.5s forwards}
 .chips span{font-size:.85rem;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:var(--mute)}
+.chips span.v12-chip{border-color:rgba(255,182,39,.45);color:var(--amber);background:rgba(255,182,39,.08);font-weight:700}
 
 /* SECTIONS */
 section{padding:clamp(64px,10vw,120px) 0}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:18px}
-.sub{color:var(--mute);max-width:620px;font-size:1.05rem}
+.sub{color:var(--mute);max-width:640px;font-size:1.05rem}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
@@ -110,44 +111,51 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,3.2rem)
 .news-card{background:var(--bg);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;
   transition:transform .3s,border-color .3s}
 .news-card:hover{transform:translateY(-6px);border-color:rgba(255,182,39,.45)}
-.news-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8rem;color:var(--mute)}
+.news-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8rem;color:var(--mute);flex-wrap:wrap}
 .tag{font-weight:700;padding:4px 10px;border-radius:999px;font-size:.74rem;letter-spacing:.03em;text-transform:uppercase;
   background:rgba(255,90,31,.16);color:var(--amber);border:1px solid rgba(255,90,31,.35)}
 .tag.info{background:rgba(111,168,199,.15);color:var(--steel);border-color:rgba(111,168,199,.35)}
 .news-card h3{font-family:var(--display);font-size:1.02rem;line-height:1.3}
 .news-card p{color:var(--mute);font-size:.92rem;flex:1}
-.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px}
+.patch-list{list-style:none;display:grid;gap:6px;margin-top:4px;font-size:.86rem;color:#dfd6ca}
+.patch-list li{position:relative;padding-left:16px}
+.patch-list li::before{content:"▸";position:absolute;left:0;color:var(--amber);font-weight:700}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
 .del-btn{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.3);border-radius:999px;
   padding:4px 11px;font-size:.76rem;font-weight:700;cursor:pointer;display:none}
 body.is-admin .del-btn{display:inline-flex}
 .empty-news{grid-column:1 / -1;text-align:center;padding:36px;color:var(--mute);background:var(--bg);border-radius:20px;border:1px dashed rgba(255,255,255,.12)}
 
-
-/* ДИНАМІЧНА АНІМАЦІЙНА НОВИНА 1.1 */
+/* ДИНАМІЧНА АНІМАЦІЙНА НОВИНА 1.2 */
 @keyframes pulseGlowCard{
-  0%,100%{box-shadow:0 0 0 0 rgba(255,182,39,.18),0 10px 28px rgba(255,90,31,.14);border-color:rgba(255,182,39,.45)}
-  50%{box-shadow:0 0 26px 2px rgba(255,90,31,.32),0 14px 36px rgba(255,182,39,.22);border-color:var(--fire)}
+  0%,100%{box-shadow:0 0 0 1px rgba(255,182,39,.3),0 10px 28px rgba(255,90,31,.18);border-color:rgba(255,182,39,.55)}
+  50%{box-shadow:0 0 32px 3px rgba(255,90,31,.38),0 16px 40px rgba(255,182,39,.25);border-color:var(--fire)}
 }
 @keyframes badgeBounce{
   0%,100%{transform:translateY(0) scale(1)}
-  50%{transform:translateY(-2px) scale(1.04)}
+  50%{transform:translateY(-2px) scale(1.05)}
 }
 @keyframes scanBar{
-  0%{transform:translateX(-100%)}
-  100%{transform:translateX(260%)}
+  0%{transform:translateX(-110%)}
+  100%{transform:translateX(280%)}
 }
-.news-card.live-11{
+@keyframes shimmerBg{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+.news-card.live-12{
   position:relative;overflow:hidden;
-  background:linear-gradient(155deg,rgba(255,182,39,.11),rgba(255,90,31,.09) 48%,var(--bg) 100%);
-  animation:pulseGlowCard 3.2s ease-in-out infinite;
+  background:linear-gradient(145deg,rgba(255,182,39,.14),rgba(255,90,31,.12) 45%,rgba(104,200,248,.07) 80%,var(--bg) 100%);
+  background-size:180% 180%;
+  animation:pulseGlowCard 3s ease-in-out infinite, shimmerBg 6s ease infinite;
 }
-.news-card.live-11:after{
-  content:"";position:absolute;top:0;left:0;width:42%;height:2px;
-  background:linear-gradient(90deg,transparent,var(--amber),var(--fire),transparent);
-  animation:scanBar 2.8s linear infinite;
+.news-card.live-12::after{
+  content:"";position:absolute;top:0;left:0;width:46%;height:3px;
+  background:linear-gradient(90deg,transparent,var(--amber),var(--fire),#b8ecff,transparent);
+  animation:scanBar 2.5s linear infinite;
 }
-.news-card.live-11 .tag{
-  animation:badgeBounce 1.8s ease-in-out infinite;
+.news-card.live-12 .tag{
+  animation:badgeBounce 1.7s ease-in-out infinite;
 }
 .live-pill{
   display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;
@@ -155,13 +163,21 @@ body.is-admin .del-btn{display:inline-flex}
 }
 .live-dot{
   width:7px;height:7px;border-radius:50%;background:var(--fire);
-  box-shadow:0 0 8px var(--fire);animation:pulse 1.2s ease-in-out infinite;
+  box-shadow:0 0 8px var(--fire);animation:pulse 1.1s ease-in-out infinite;
 }
 
-/* VEHICLES */
-.garage{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+/* VEHICLES + ІНТЕРАКТИВНИЙ РЕЖИМ ГАРАЖА */
+.garage-modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.mode-btn{border:1px solid rgba(255,255,255,.14);background:var(--bg2);color:var(--mute);padding:8px 15px;
+  border-radius:999px;font-size:.84rem;font-weight:700;cursor:pointer;transition:.25s}
+.mode-btn.active,.mode-btn:hover{background:linear-gradient(135deg,var(--amber),var(--fire));color:#1a0d05;border-color:transparent}
+.garage-banner{margin-top:14px;padding:12px 16px;border-radius:14px;background:rgba(255,182,39,.07);
+  border:1px solid rgba(255,182,39,.22);font-size:.88rem;color:#e8dfd3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.garage-banner b{color:var(--amber)}
+
+.garage{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
 .veh{background:var(--bg2);border-radius:18px;padding:26px 20px;text-align:center;border:1px solid rgba(255,255,255,.06);
-  transition:transform .35s,border-color .35s}
+  transition:transform .35s,border-color .35s,box-shadow .35s}
 .veh:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--amber)}
 .veh svg{width:100%;height:64px;stroke:var(--amber);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
 .veh h3{font-family:var(--display);font-size:.95rem;margin-bottom:6px}
@@ -187,9 +203,14 @@ body.is-admin .del-btn{display:inline-flex}
 
 /* DESTRUCTION */
 .destroy{background:radial-gradient(ellipse at 50% 100%,#2a1308,var(--bg));}
+.wall-wrap{position:relative}
 .wall{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:440px;margin-inline:auto;padding:20px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .wall b{aspect-ratio:2/1;background:linear-gradient(#8a5a3c,#6b422a);border-radius:3px;transition:transform 1.1s cubic-bezier(.5,0,1,.6),opacity 1.1s;will-change:transform}
 .wall.boom b{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}
+.impact-badge{position:absolute;top:6px;right:12px;background:rgba(18,16,14,.9);border:1px solid rgba(255,182,39,.45);
+  color:var(--amber);font-family:var(--display);font-size:.72rem;padding:5px 10px;border-radius:999px;pointer-events:none;
+  opacity:0;transform:translateY(6px);transition:.25s}
+.impact-badge.show{opacity:1;transform:none}
 .hint{text-align:center;color:var(--mute);font-size:.85rem;margin-top:10px}
 .hint b{color:var(--amber)}
 .feat{list-style:none;margin-top:26px;display:grid;gap:14px}
@@ -204,7 +225,7 @@ body.is-admin .del-btn{display:inline-flex}
 
 /* DOWNLOAD */
 .final{text-align:center;background:linear-gradient(180deg,var(--bg),#241208)}
-.final .btn{margin-top:30px;font-size:1.15rem;padding:18px 38px;animation:beat 2.4s ease-in-out infinite}
+.final .btn{margin-top:24px;font-size:1.15rem;padding:18px 38px;animation:beat 2.4s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.06)}}
 footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;border-top:1px solid rgba(255,255,255,.06)}
 
@@ -223,10 +244,6 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
 .opt:hover{transform:translateY(-5px);border-color:var(--fire);background:#241208}
 .opt svg{display:block;margin:0 auto 10px;width:44px;height:44px;stroke:var(--amber);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .opt small{display:block;color:var(--mute);font-weight:400;font-size:.8rem;margin-top:4px}
-.copy-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
-.copy-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--mute);border-radius:999px;
-  padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer}
-.copy-btn:hover{color:var(--ink);border-color:var(--amber)}
 .auth-form{display:flex;flex-direction:column;gap:12px;text-align:left}
 .auth-err{color:#fca5a5;font-size:.85rem;min-height:20px;text-align:center}
 .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--mute);font-size:1.8rem;cursor:pointer;line-height:1}
@@ -256,11 +273,6 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
   --aurora:#38bdf8;
 }
 
-@keyframes frostPulse{
-  0%,100%{box-shadow:0 0 0 1px rgba(184,236,255,.18),0 10px 28px rgba(56,189,248,.14)}
-  50%{box-shadow:0 0 24px 2px rgba(184,236,255,.32),0 14px 36px rgba(255,182,39,.22)}
-}
-
 @keyframes floatSlow{
   0%,100%{transform:translateY(0px) rotate(0deg)}
   50%{transform:translateY(-6px) rotate(1.2deg)}
@@ -269,11 +281,6 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.85rem;borde
 @keyframes shimmerSweep{
   0%{transform:translateX(-140%) skewX(-18deg)}
   100%{transform:translateX(280%) skewX(-18deg)}
-}
-
-@keyframes snowCapBob{
-  0%,100%{transform:scaleY(1)}
-  50%{transform:scaleY(1.08)}
 }
 
 @keyframes carSkid{
@@ -289,7 +296,6 @@ body.winter-mode{
     linear-gradient(180deg, #0d131a 0%, #12100e 45%, #0c1218 100%);
 }
 
-/* Зимовий оверлей-снігопад поверх усього сайту */
 #winter-snow-canvas{
   position:fixed;
   inset:0;
@@ -299,7 +305,6 @@ body.winter-mode{
   z-index:45;
 }
 
-/* Легкий іній по краях екрану */
 body.winter-mode::before{
   content:"";
   position:fixed;
@@ -311,7 +316,6 @@ body.winter-mode::before{
     inset 0 2px 24px rgba(210, 245, 255, 0.16);
 }
 
-/* Зимовий бейдж та кнопка перемикача зими/снігу */
 .winter-badge{
   display:inline-flex;
   align-items:center;
@@ -342,7 +346,6 @@ body.winter-mode::before{
   opacity:.65;
 }
 
-/* Снігові шапки на будівлях у hero та секції міста */
 body.winter-mode .skyline i{
   background:linear-gradient(180deg, #e8f7ff 0 9%, #2b3540 9% 22%, #1b222a 100%);
   border-top:3px solid #eefaff;
@@ -367,7 +370,6 @@ body.winter-mode .car{
   animation:drive linear infinite, carSkid 1.6s ease-in-out infinite;
 }
 
-/* Анімації для карток, кнопок і стіни */
 .btn{
   position:relative;
   overflow:hidden;
@@ -403,7 +405,6 @@ body.winter-mode .wall b{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
 }
 
-/* Підказка зимових ефектів біля стіни */
 .fx-bar{
   display:flex;
   flex-wrap:wrap;
@@ -423,7 +424,6 @@ body.winter-mode .wall b{
 @media(max-width:860px){
   .winter-badge{display:none}
 }
-
 </style>
 </head>
 <body>
@@ -431,37 +431,40 @@ body.winter-mode .wall b{
 <nav>
   <a href="#top" class="logo">DRON <b>SIMULATOR</b></a>
   <div class="links">
-    <a href="#news">Новини</a>
+    <a href="#news">Новини v1.2</a>
     <a href="#tech">Техніка</a>
     <a href="#city">Місто</a>
     <a href="#physics">Руйнування</a>
   </div>
   <div class="nav-actions">
-    <span class="winter-badge">❄ ЗИМОВИЙ ПАТЧ</span>
+    <span class="winter-badge">❄ ПАТЧ 1.2</span>
     <span class="auth-pill" id="admin-badge" style="display:none">ADMIN</span>
     <button class="btn sm winter-toggle" id="winter-toggle" type="button">❄ Зима: УВІМК</button>
     <button class="btn sm ghost" id="auth-btn" type="button">Авторизація</button>
-    <button class="btn sm" data-dl type="button">Завантажити</button>
+    <button class="btn sm" data-dl type="button">Завантажити v1.2</button>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="glow"></div>
   <canvas id="winter-snow-canvas" aria-hidden="true"></canvas>
-<canvas id="sparks" aria-hidden="true"></canvas>
+  <canvas id="sparks" aria-hidden="true"></canvas>
   <div class="skyline" id="skyline" aria-hidden="true"></div>
   <div class="wrap">
     <h1 aria-label="Dron Simulator"><span style="--i:0">D</span><span style="--i:1">r</span><span style="--i:2">o</span><span style="--i:3">n</span><span style="--i:4">&nbsp;</span><span class="acc" style="--i:5">S</span><span class="acc" style="--i:6">i</span><span class="acc" style="--i:7">m</span><span class="acc" style="--i:8">u</span><span class="acc" style="--i:9">l</span><span class="acc" style="--i:10">a</span><span class="acc" style="--i:11">t</span><span class="acc" style="--i:12">o</span><span class="acc" style="--i:13">r</span></h1>
-    <p class="lead">Пісочниця, де ти сам вирішуєш, що станеться з містом: керуй дронами та технікою і дивись, як усе довкола розсипається по-справжньому.</p>
-    <div class="cta"><button class="btn" data-dl type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Завантажити гру</button></div>
-    <div class="chips"><span>ПК</span><span>Android</span><span>Безкоштовно</span></div>
+    <p class="lead">Оновлення 1.2 вже у грі! Керуй дронами та технікою у живому місті, тестуй зимову атмосферу й дивись, як усе довкола розсипається по-справжньому.</p>
+    <div class="cta">
+      <button class="btn" data-dl type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Завантажити v1.2</button>
+      <a class="btn ghost" href="#news">Що нового в 1.2?</a>
+    </div>
+    <div class="chips"><span class="v12-chip">⚡ Версія 1.2 вже у грі</span><span>ПК</span><span>Android</span><span>Безкоштовно</span></div>
   </div>
 </header>
 
 <section id="news" class="news-first">
   <div class="wrap">
     <h2 class="reveal">Новини та оновлення</h2>
-    <p class="sub reveal">Останні зміни в Dron Simulator, релізи для ПК та Android і плани на наступні патчі.</p>
+    <p class="sub reveal">Оновлення 1.2 вже доступне для гри! Нижче — повний розбір змін патчу 1.2, релізи для ПК та Android і останні новини проєкту.</p>
 
     <div class="news-top reveal">
       <div class="filters" role="group" aria-label="Фільтр новин">
@@ -472,10 +475,10 @@ body.winter-mode .wall b{
       <input class="search-box" id="news-search" type="search" placeholder="Пошук по новинах...">
     </div>
 
-    <!-- АДМІН-ПАНЕЛЬ ПУБЛІКАЦІЇ НОВИН (ГЛОБАЛЬНА СИНХРОНІЗАЦІЯ ДЛЯ ВСІХ) -->
+    <!-- АДМІН-ПАНЕЛЬ ПУБЛІКАЦІЇ НОВИН -->
     <div class="admin-panel" id="admin-panel">
       <div class="admin-head">
-        <h3>Адмін-панель новин • Dron Simulator</h3>
+        <h3>Адмін-панель новин • Dron Simulator v1.2</h3>
         <div class="admin-actions">
           <button class="btn sm ghost" id="export-json-btn" type="button">Експорт news.json</button>
           <button class="btn sm ghost" id="reset-news-btn" type="button">Скинути до базових</button>
@@ -485,11 +488,11 @@ body.winter-mode .wall b{
       <form class="admin-form" id="news-form">
         <div class="field">
           <label for="n-title">Заголовок новини</label>
-          <input id="n-title" type="text" required placeholder="Наприклад: Патч 1.1.2 — нові дрони та фізика">
+          <input id="n-title" type="text" required placeholder="Наприклад: Хотфікс 1.2.1 — ще більше FPS">
         </div>
         <div class="field">
           <label for="n-tag">Тег / версія</label>
-          <input id="n-tag" type="text" required placeholder="Наприклад: Версія 1.1.2">
+          <input id="n-tag" type="text" required placeholder="Наприклад: Версія 1.2.1">
         </div>
         <div class="field">
           <label for="n-type">Категорія</label>
@@ -523,12 +526,24 @@ body.winter-mode .wall b{
 <section id="tech">
   <div class="wrap">
     <h2 class="reveal">Гараж, у якому є все</h2>
-    <p class="sub reveal">Від дронів та авіації до легкових авто й важкої техніки. Кожен апарат має власну вагу, керування та поведінку при ударах.</p>
+    <p class="sub reveal">Від дронів та авіації до легкових авто й важкої техніки. Перемкни режим огляду нижче, щоб подивитися фокус оновлення 1.2.</p>
+
+    <div class="garage-modes reveal" role="group" aria-label="Режим огляду техніки">
+      <button class="mode-btn active" data-garage-mode="all" type="button">Увесь гараж</button>
+      <button class="mode-btn" data-garage-mode="drones" type="button">Дрони та повітря (v1.2)</button>
+      <button class="mode-btn" data-garage-mode="winter" type="button">Зимова дорога</button>
+      <button class="mode-btn" data-garage-mode="heavy" type="button">Важкий знос</button>
+    </div>
+    <div class="garage-banner reveal" id="garage-banner">
+      <span><b>Режим: Увесь гараж.</b> Баланс швидкості, маси та руйнувань у версії 1.2 для ПК та Android.</span>
+      <span>Підказка: наведи на картку, щоб покрутити колеса та гвинти</span>
+    </div>
+
     <div class="garage">
-      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M8 34h104v-8l-16-4-10-10H48L34 22l-26 4z"/><circle class="wh" cx="34" cy="36" r="7"/><circle class="wh" cx="88" cy="36" r="7"/></svg><h3>Автомобілі</h3><p>Седани, позашляховики, спорткари</p></div>
-      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M10 34V16h40v18m0-12h36l14 8v4H50"/><circle class="wh" cx="26" cy="38" r="6"/><circle class="wh" cx="68" cy="38" r="6"/><circle class="wh" cx="94" cy="38" r="6"/></svg><h3>Вантажівки</h3><p>Фури, самоскиди, автобуси</p></div>
-      <div class="veh reveal"><svg viewBox="0 0 120 50"><rect x="14" y="30" width="92" height="12" rx="6"/><path d="M34 30v-10h32l8 10M66 20l30-10"/><circle class="wh" cx="26" cy="36" r="3"/><circle class="wh" cx="94" cy="36" r="3"/></svg><h3>Танки й броня</h3><p>Гусениці, башта, потужні гармати</p></div>
-      <div class="veh reveal"><svg viewBox="0 0 120 50"><path d="M12 28h60l14-8h22M72 28l-10 14M40 14h50M65 14v14"/><circle class="wh" cx="22" cy="36" r="6"/></svg><h3>Дрони й авіація</h3><p>FPV-дрони, БПЛА, бойові літаки</p></div>
+      <div class="veh reveal" data-cat="winter"><svg viewBox="0 0 120 50"><path d="M8 34h104v-8l-16-4-10-10H48L34 22l-26 4z"/><circle class="wh" cx="34" cy="36" r="7"/><circle class="wh" cx="88" cy="36" r="7"/></svg><h3>Автомобілі</h3><p>Седани, позашляховики, спорткари та зимове зчеплення</p></div>
+      <div class="veh reveal" data-cat="winter heavy"><svg viewBox="0 0 120 50"><path d="M10 34V16h40v18m0-12h36l14 8v4H50"/><circle class="wh" cx="26" cy="38" r="6"/><circle class="wh" cx="68" cy="38" r="6"/><circle class="wh" cx="94" cy="38" r="6"/></svg><h3>Вантажівки</h3><p>Фури, самоскиди, автобуси та міжміські рейси</p></div>
+      <div class="veh reveal" data-cat="heavy"><svg viewBox="0 0 120 50"><rect x="14" y="30" width="92" height="12" rx="6"/><path d="M34 30v-10h32l8 10M66 20l30-10"/><circle class="wh" cx="26" cy="36" r="3"/><circle class="wh" cx="94" cy="36" r="3"/></svg><h3>Танки й броня</h3><p>Гусениці, башта, потужні гармати для каскадного зносу</p></div>
+      <div class="veh reveal" data-cat="drones"><svg viewBox="0 0 120 50"><path d="M12 28h60l14-8h22M72 28l-10 14M40 14h50M65 14v14"/><circle class="wh" cx="22" cy="36" r="6"/></svg><h3>Дрони й авіація</h3><p>FPV-дрони, БПЛА, бойові літаки та точніший контроль у v1.2</p></div>
     </div>
   </div>
 </section>
@@ -537,11 +552,11 @@ body.winter-mode .wall b{
   <div class="wrap split">
     <div class="text">
       <h2 class="reveal">Місто, яке живе без тебе</h2>
-      <p class="sub reveal">Поки ти обираєш, що робити далі, на вулицях триває звичайний день.</p>
+      <p class="sub reveal">Поки ти обираєш, що робити далі, на вулицях триває звичайний день, а в патчі 1.2 місто ще жвавіше реагує на хаос навколо.</p>
       <ul class="feat reveal">
-        <li><strong>Рух на дорогах.</strong> Автомобілі їдуть за правилами, зупиняються й об'їжджають перешкоди.</li>
+        <li><strong>Рух на дорогах.</strong> Автомобілі їдуть, пригальмовують і реагують на зимову дорогу та затори.</li>
         <li><strong>Люди на вулицях.</strong> Перехожі ходять, тікають від небезпеки й реагують на вибухи.</li>
-        <li><strong>День і ніч.</strong> У вікнах засвічується світло, а місто змінює настрій разом із небом.</li>
+        <li><strong>День, ніч та зима.</strong> У вікнах засвічується світло, падає сніг і змінюється настрій міста.</li>
       </ul>
     </div>
     <div class="city reveal" aria-hidden="true">
@@ -566,10 +581,11 @@ body.winter-mode .wall b{
         <li><strong>Дим, пил та вогонь.</strong> Кожен вибух залишає слід у місті.</li>
       </ul>
     </div>
-    <div class="reveal">
+    <div class="reveal wall-wrap">
+      <div class="impact-badge" id="impact-badge">COMBO x1 • 1200 N</div>
       <div class="wall" id="wall" role="button" tabindex="0" aria-label="Натисни, щоб зруйнувати стіну"></div>
-      <p class="hint">Натисни на стіну, щоб зруйнувати її • Зруйновано разів: <b id="boom-count">0</b></p>
-      <div class="fx-bar" aria-hidden="true"><span class="fx-chip">❄ Снігопад</span><span class="fx-chip">💥 Вибухові іскри</span><span class="fx-chip">✨ Зимові відблиски</span></div>
+      <p class="hint">Натисни на стіну, щоб зруйнувати її • Зруйновано разів: <b id="boom-count">0</b> • Комбо: <b id="combo-count">x0</b></p>
+      <div class="fx-bar" aria-hidden="true"><span class="fx-chip">❄ Зимовий патч 1.2</span><span class="fx-chip">💥 Вибухові іскри</span><span class="fx-chip">✨ Зимові відблиски</span></div>
     </div>
   </div>
 </section>
@@ -578,19 +594,19 @@ body.winter-mode .wall b{
   <div class="wrap stats">
     <div class="reveal"><b data-n="8">0</b><span>видів техніки</span></div>
     <div class="reveal"><b data-n="1000" data-s="+">0</b><span>об'єктів, що руйнуються</span></div>
-    <div class="reveal"><b data-n="60" data-s=" FPS">0</b><span>плавна фізика</span></div>
+    <div class="reveal"><b data-n="60" data-s=" FPS">0</b><span>плавна фізика в v1.2</span></div>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap">
-    <h2 class="reveal">Місто чекає на тебе</h2>
-    <p class="sub reveal" style="margin-inline:auto">Обери пристрій, завантаж Dron Simulator та починай політ і руйнування.</p>
-    <button class="btn reveal" data-dl type="button">Завантажити гру</button>
+    <h2 class="reveal">Оновлення 1.2 вже чекає</h2>
+    <p class="sub reveal" style="margin-inline:auto">Обери пристрій, завантажуй версію 1.2 для ПК або Android та починай політ і руйнування.</p>
+    <button class="btn reveal" data-dl type="button">Завантажити v1.2</button>
   </div>
 </section>
 
-<footer>© 2026 Dron Simulator. Усі права захищені.</footer>
+<footer>© 2026 Dron Simulator • Версія 1.2. Усі права захищені.</footer>
 
 <!-- МОДАЛКА АВТОРИЗАЦІЇ -->
 <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="at">
@@ -613,31 +629,31 @@ body.winter-mode .wall b{
   </div>
 </div>
 
-<!-- МОДАЛКА ВИБОРУ ПЛАТФОРМИ -->
+<!-- МОДАЛКА ВИБОРУ ПЛАТФОРМИ (ВЕРСІЯ 1.2) -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="box">
     <button class="x" id="close" aria-label="Закрити">&times;</button>
-    <h3 id="mt">Де будеш грати?</h3>
-    <p>Обери свій пристрій, і ми завантажимо потрібну версію Dron Simulator.</p>
+    <h3 id="mt">Завантажити Dron Simulator v1.2</h3>
+    <p>Оновлення 1.2 вже у грі! Обери свій пристрій, і ми завантажимо свіжу версію 1.2.</p>
     <div class="opts">
       <button class="opt" data-platform="pc" type="button">
         <svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="25" rx="3"/><path d="M17 41h14M24 33v8"/></svg>
-        ПК<small>Windows • v1.1</small>
+        ПК<small>Windows • v1.2</small>
       </button>
       <button class="opt" data-platform="mobile" type="button">
         <svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 38h6"/></svg>
-        Телефон<small>Android • v1.1</small>
+        Телефон<small>Android • v1.2</small>
       </button>
     </div>
-    <div class="thanks" id="thanks">Завантаження почалося. Дякуємо!</div>
+    <div class="thanks" id="thanks">Завантаження версії 1.2 почалося. Дякуємо!</div>
   </div>
 </div>
 
 <script>
-/* ====== ПОСИЛАННЯ НА ФАЙЛИ ====== */
+/* ====== ПОСИЛАННЯ НА ФАЙЛИ ВЕРСІЇ 1.2 ====== */
 const FILES = {
-  pc:     "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.1/Dron.Simulator.PC.exe",
-  mobile: "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.1/Dron.Simulator.Mobile.apk"
+  pc:     "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.2/Dron.Simulator.PC.exe",
+  mobile: "https://github.com/citybreak-dev/CITYBREAK/releases/download/v1.2/Dron.Simulator.Mobile.apk"
 };
 
 /* ====== АДМІН-АКАУНТ ====== */
@@ -646,39 +662,43 @@ const ADMIN_CREDS = {
   pass:  "DronSimulator2026!"
 };
 
-/* ====== ГЛОБАЛЬНЕ СХОВИЩЕ ДЛЯ ВСІХ КОРИСТУВАЧІВ ======
-   Використовує спільний ключ у публічному KV-сховищі (jsonblob / kvdb або локальний news.json + BroadcastChannel)
-   щоб зміни, зроблені в адмін-панелі, бачили всі відвідувачі сайту. */
-const GLOBAL_BOARD_ID = "dron_simulator_global_news_board_v1";
-const CLOUD_ENDPOINT = "https://kvdb.io/A1b2C3d4E5f6G7h8J9k0Lm/dron_simulator_news.json";
-const NEWS_STORAGE_KEY = "dron_simulator_news_cache_v1";
+/* ====== ГЛОБАЛЬНЕ СХОВИЩЕ ДЛЯ ВСІХ КОРИСТУВАЧІВ ====== */
+const GLOBAL_BOARD_ID = "dron_simulator_global_news_board_v12";
+const CLOUD_ENDPOINT = "https://kvdb.io/A1b2C3d4E5f6G7h8J9k0Lm/dron_simulator_news_v12.json";
+const NEWS_STORAGE_KEY = "dron_simulator_news_cache_v12";
 const SESSION_KEY = "dron_simulator_admin_auth_v1";
 
 const DEFAULT_NEWS = [
   {
+    id: "n-12-live",
+    date: "02.12.2026",
+    tag: "LIVE • ВЕРСІЯ 1.2 У ГРІ",
+    type: "hot",
+    anim12: true,
+    title: "Оновлення 1.2 вже у грі — реліз v1.2 для ПК та Android!",
+    text: "Масштабний апдейт 1.2 вже доступний! Ми прокачали фізику руйнувань, додали зимову атмосферу й сніг, зробили точнішим керування дронами та підвищили стабільність на телефонах і ПК.",
+    highlights: [
+      "Зимовий патч 1.2: сніг, іній на поверхнях та більш слизькі ділянки дороги.",
+      "Оновлена фізика руйнувань: уламки реалістичніше відскакують і розлітаються від вибухів.",
+      "Керування та камери: плавніший відгук дронів і покращений інтерфейс для Android та ПК.",
+      "Оптимізація: менше фризів під час масових руйнувань у місті."
+    ]
+  },
+  {
     id: "n-11",
     date: "30.11.2026",
-    tag: "LIVE • ОБНОВА 1.1",
+    tag: "Версія 1.1",
     type: "hot",
-    anim11: true,
-    title: "Обнова 1.1 вже тут — реліз v1.1 для Dron Simulator!",
-    text: "Свіжа версія 1.1 на місці: заправки та стратегічні об'єкти з фізикою руйнувань, дорога з села в місто, реалістичний важіль швидкості, авіаційний лівий стік і плавніша робота на телефоні!"
+    title: "Підсумки версії 1.1 перед релізом 1.2",
+    text: "У v1.1 з'явилися заправки, стратегічні об'єкти, дорога з села в місто та важіль швидкості — усе це у версії 1.2 працює ще плавніше."
   },
   {
     id: "n-10",
     date: "29.11.2026",
-    tag: "Реліз v1.0",
-    type: "hot",
-    title: "Запуск Dron Simulator для ПК та Android",
-    text: "Обидві збірки вже доступні для завантаження через сайт: зручний вибір платформи для Windows та Android."
-  },
-  {
-    id: "n-09",
-    date: "29.11.2026",
-    tag: "Сайт",
+    tag: "Інфо",
     type: "info",
-    title: "Оновлено розділ новин та назву проєкту",
-    text: "Тепер тут публікуються актуальні новини Dron Simulator для всіх гравців."
+    title: "Завантаження для ПК та Android прямо на сайті",
+    text: "Тисни «Завантажити v1.2», обирай Windows або Android та став свіжий білд за пару кліків."
   }
 ];
 
@@ -687,7 +707,7 @@ function loadCachedNews(){
     const raw = localStorage.getItem(NEWS_STORAGE_KEY);
     if(!raw) return [...DEFAULT_NEWS];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [...DEFAULT_NEWS];
+    return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_NEWS];
   }catch(_){
     return [...DEFAULT_NEWS];
   }
@@ -698,7 +718,6 @@ function saveCachedNews(list){
 }
 
 async function fetchGlobalNews(){
-  /* Спочатку пробуємо завантажити локальний news.json (якщо викладено поруч із index.html), потім хмарне сховище */
   try{
     const resLocal = await fetch("./news.json?t=" + Date.now(), {cache: "no-store"});
     if(resLocal.ok){
@@ -788,10 +807,12 @@ function todayStr(){
     const q = searchQuery.trim().toLowerCase();
     const filtered = newsList.filter(item => {
       const okType = activeFilter === "all" || item.type === activeFilter;
+      const hiText = Array.isArray(item.highlights) ? item.highlights.join(" ") : "";
       const okQuery = !q ||
         String(item.title).toLowerCase().includes(q) ||
         String(item.text).toLowerCase().includes(q) ||
-        String(item.tag).toLowerCase().includes(q);
+        String(item.tag).toLowerCase().includes(q) ||
+        hiText.toLowerCase().includes(q);
       return okType && okQuery;
     });
 
@@ -801,18 +822,22 @@ function todayStr(){
     }
 
     grid.innerHTML = filtered.map(item => {
-      const is11 = Boolean(item.anim11 || /1\.1/i.test(String(item.tag) + " " + String(item.title)));
+      const is12 = Boolean(item.anim12 || /1\.2/i.test(String(item.tag) + " " + String(item.title)));
+      const listHtml = Array.isArray(item.highlights) && item.highlights.length
+        ? `<ul class="patch-list">${item.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`
+        : "";
       return `
-      <article class="news-card reveal in${is11 ? " live-11" : ""}">
+      <article class="news-card reveal in${is12 ? " live-12" : ""}">
         <div class="news-meta">
           <span class="tag ${item.type === "info" ? "info" : ""}">${esc(item.tag)}</span>
-          ${is11 ? `<span class="live-pill"><i class="live-dot"></i>ОНОВЛЕННЯ</span>` : ""}
+          ${is12 ? `<span class="live-pill"><i class="live-dot"></i>ОНОВЛЕННЯ 1.2</span>` : ""}
           <time>${esc(item.date)}</time>
         </div>
         <h3>${esc(item.title)}</h3>
         <p>${esc(item.text)}</p>
+        ${listHtml}
         <div class="card-foot">
-          <span style="font-size:.78rem;color:var(--mute)">Dron Simulator • v1.1</span>
+          <span style="font-size:.78rem;color:var(--mute)">Dron Simulator • Актуальна гілка v1.2</span>
           <button class="del-btn" data-del="${esc(item.id)}" type="button">Видалити</button>
         </div>
       </article>
@@ -880,7 +905,7 @@ function todayStr(){
     e.preventDefault();
     if(!isAdmin) return;
     const title = document.getElementById("n-title")?.value.trim() || "";
-    const tag = document.getElementById("n-tag")?.value.trim() || "Оновлення";
+    const tag = document.getElementById("n-tag")?.value.trim() || "Оновлення 1.2";
     const type = document.getElementById("n-type")?.value === "info" ? "info" : "hot";
     const date = document.getElementById("n-date")?.value.trim() || todayStr();
     const text = document.getElementById("n-text")?.value.trim() || "";
@@ -936,7 +961,6 @@ function todayStr(){
     renderNews();
   });
 
-  /* Миттєва синхронізація між іншими вкладками та періодичне оновлення для всіх відвідувачів */
   try{
     const bc = new BroadcastChannel(GLOBAL_BOARD_ID);
     bc.onmessage = ev => {
@@ -969,6 +993,37 @@ function todayStr(){
       saveCachedNews(newsList);
       renderNews();
     }
+  });
+})();
+
+/* Інтерактивний перемикач режиму гаража */
+(function(){
+  const banner = document.getElementById("garage-banner");
+  const cards = document.querySelectorAll(".garage .veh");
+  const btns = document.querySelectorAll("[data-garage-mode]");
+
+  const info = {
+    all:    "<b>Режим: Увесь гараж.</b> Баланс швидкості, маси та руйнувань у версії 1.2 для ПК та Android.",
+    drones: "<b>Режим: Дрони та повітря (v1.2).</b> Точніше керування FPV-дронами, БПЛА та літаками у відкритому небі.",
+    winter: "<b>Режим: Зимова дорога.</b> Сніг і зчеплення коліс роблять дрифт та гальмування жвавішими.",
+    heavy:  "<b>Режим: Важкий знос.</b> Танки та вантажівки для максимальних ударів по стінах і опорах."
+  };
+
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const mode = btn.getAttribute("data-garage-mode") || "all";
+      if(banner){
+        banner.innerHTML = `<span>${info[mode] || info.all}</span><span>v1.2 READY</span>`;
+      }
+      cards.forEach(c => {
+        const cats = (c.getAttribute("data-cat") || "").split(" ");
+        const match = mode === "all" || cats.includes(mode);
+        c.style.opacity = match ? "1" : "0.42";
+        c.style.transform = match ? "" : "scale(0.98)";
+      });
+    });
   });
 })();
 
@@ -1021,11 +1076,16 @@ function todayStr(){
   document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
 })();
 
-/* Інтерактивна стіна + лічильник руйнувань */
+/* Інтерактивна стіна + лічильник руйнувань і комбо */
 (function(){
   const w=document.getElementById('wall');
   const cntEl=document.getElementById('boom-count');
+  const comboEl=document.getElementById('combo-count');
+  const badgeEl=document.getElementById('impact-badge');
   let booms=0;
+  let combo=0;
+  let comboTimer=null;
+
   for(let i=0;i<48;i++){
     const b=document.createElement('b');
     b.style.setProperty('--x',(Math.random()*160-80)+'px');
@@ -1038,14 +1098,28 @@ function todayStr(){
   function go(){
     if(busy)return;busy=true;w.classList.add('boom');
     booms+=1;
+    combo+=1;
+    clearTimeout(comboTimer);
+    comboTimer=setTimeout(()=>{
+      combo=0;
+      if(comboEl)comboEl.textContent='x0';
+    },4200);
+
+    const power=950 + combo*340 + Math.floor(Math.random()*260);
     if(cntEl)cntEl.textContent=String(booms);
+    if(comboEl)comboEl.textContent='x'+combo;
+    if(badgeEl){
+      badgeEl.textContent=`COMBO x${combo} • ${power} N`;
+      badgeEl.classList.add('show');
+      setTimeout(()=>badgeEl.classList.remove('show'),1400);
+    }
     setTimeout(()=>{w.classList.remove('boom');busy=false},2800);
   }
   w.addEventListener('click',go);
   w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
 })();
 
-/* Модалка + завантаження + копіювання посилань */
+/* Модалка + завантаження версії 1.2 */
 (function(){
   const m=document.getElementById('modal'),t=document.getElementById('thanks');
   const open=()=>{t.classList.remove('show');m.classList.add('open');document.body.style.overflow='hidden'};
@@ -1055,18 +1129,20 @@ function todayStr(){
   m.addEventListener('click',e=>{if(e.target===m)close()});
   addEventListener('keydown',e=>{if(e.key==='Escape' && m.classList.contains('open'))close()});
   document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
-    const url=FILES[o.dataset.platform];
+    const plat=o.dataset.platform;
+    const url=FILES[plat];
     const a=document.createElement('a');
     a.href=url;a.download=url.split('/').pop();
     document.body.appendChild(a);a.click();a.remove();
-    t.textContent="Завантаження почалося. Дякуємо!";
+    t.textContent=plat==='mobile'
+      ? "Завантаження Dron Simulator v1.2 для Android почалося!"
+      : "Завантаження Dron Simulator v1.2 для ПК почалося!";
     t.classList.add('show');
     setTimeout(close,2200);
   }));
 })();
 </script>
 <script>
-
 /* ====== ЗИМОВИЙ СНІГОПАД, ІСКРИ ПРИ КЛІКУ ТА ПАРАЛАКС ====== */
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1139,14 +1215,12 @@ function todayStr(){
   addEventListener('resize', () => { resize(); initFlakes(); });
   toggleBtn?.addEventListener('click', () => setSnowState(!snowEnabled));
 
-  /* Іскри та сніжинки при кліку по сторінці */
   addEventListener('pointerdown', e => {
     if(reduce) return;
     if(e.target.closest('button, a, input, textarea, select')) return;
     spawnBurst(e.clientX, e.clientY, snowEnabled);
   });
 
-  /* Легкий паралакс для шару снігу та сяйва */
   let pointerX = 0, pointerY = 0;
   addEventListener('pointermove', e => {
     pointerX = (e.clientX / Math.max(1, innerWidth) - 0.5) * 18;
@@ -1202,7 +1276,6 @@ function todayStr(){
   }
   requestAnimationFrame(loop);
 })();
-
 </script>
 </body>
 </html>
